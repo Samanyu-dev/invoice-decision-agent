@@ -1,6 +1,10 @@
-po,vendor,amount,billed
-PO-1001,Acme Supplies Pvt Ltd,4720.0,0
-PO-1002,Northwind Logistics,20000.0,8000.0
-PO-1003,Brightline Media,6000.0,6000.0
-PO-1004,Globex Cloud Services,3150.0,0
-PO-1005,Initech Software,10000.0,0
+po,vendor,amount,billed,currency,cost_center,buyer
+PO-1001,Acme Supplies Pvt Ltd,4720.00,0.00,USD,CC-OPS-210,R. Menon
+PO-1002,Northwind Logistics,20000.00,8000.00,USD,CC-LOG-110,S. Iyer
+PO-1003,Brightline Media,6000.00,6000.00,USD,CC-MKT-300,A. Kapoor
+PO-1004,Globex Cloud Services,3150.00,0.00,USD,CC-IT-150,D. Rao
+PO-1005,Initech Software,10000.00,0.00,USD,CC-IT-150,D. Rao
+PO-1006,Vertex Industrial Tools,18408.00,0.00,USD,CC-OPS-220,R. Menon
+PO-1008,Acme Supplies Pvt Ltd,2714.00,0.00,USD,CC-OPS-210,R. Menon
+PO-1009,Globex Cloud Services,18000.00,0.00,USD,CC-IT-150,D. Rao
+PO-1011,Orbit Packaging Co,9950.00,0.00,USD,CC-OPS-230,S. Iyer

@@ -1,8 +1,8 @@
-%PDF-1.3
+%PDF-1.4
 %“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 5 0 R
 >>
 endobj
 2 0 obj
@@ -17,7 +17,17 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
+/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/Contents 12 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 /Trans <<
 
@@ -25,50 +35,90 @@ endobj
   /Type /Page
 >>
 endobj
-5 0 obj
-<<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
->>
-endobj
-6 0 obj
-<<
-/Author (anonymous) /CreationDate (D:20261231160132+05'00') /Creator (anonymous) /Keywords () /ModDate (D:20261231160132+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (unspecified) /Title (untitled) /Trapped /False
->>
-endobj
 7 0 obj
 <<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
+/Contents 13 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
 >>
 endobj
 8 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 489
+/Contents 14 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+9 0 obj
+<<
+/PageMode /UseNone /Pages 11 0 R /Type /Catalog
+>>
+endobj
+10 0 obj
+<<
+/Author (Initech Software) /CreationDate (D:20261231210141+05'00') /Creator (anonymous) /Keywords () /ModDate (D:20261231210141+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (Tax Invoice IN-5530) /Trapped /False
+>>
+endobj
+11 0 obj
+<<
+/Count 3 /Kids [ 6 0 R 7 0 R 8 0 R ] /Type /Pages
+>>
+endobj
+12 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1086
 >>
 stream
-Gat=hbAP0N&4Q>@`Efh`<.rsP$%X,#8k95$EP&1%(bigD85O:%q"pKs$K=o3SOel+9$YYo*gqVILM$#.$>=G75>Y/\^&W:+/pJID?HD[GeBd^Y$9R>5%cJ!&KRg7&lpXOifb3=iTg(si9AjaHGJ>8XHH%+ni$,'7=H<2lM]%B4]o;Y_7ZgNF/CTiQ_>J(&ca?IV?A?.:pUh;7ZMuRNW`@_IdRUBN&qd]FhSAZo.`k?;RWh0b#V@!'K_Z*h%Wh7$G$^5a(o4439H"`W*D2-S'BBDLT9]gOE$OgORc@W38SXqco_&.;o"U73pMF[d\X=aYX]6A"C-:d"]6H560hSn*AC4Z$Br(?XENPU?'W!!ABP>d7GTLtA\=o]l#cSY::\K)"ZbW/)U>eQYBq'4XNY;jVT0$[D*9o?[;#IQD>Fa>K*N)gVCCrH[*WJHOJK7cD^+_"!gI]N&/ofO_]Af2WZbsSf*MJ\>.p\k<!s?sSMZ~>endstream
+Gatm:>Ar7S(k'`635@R_.kH[U6s]`Q3*@U[EE$.[Mde?>c,A<eae5JJ!VYRNl!g,RS4eu"7Ue1G\U6>nK@(3JIkPj#1r4+FF)Z]k)Vh`+,SrF9:2HQE+:tat+l*\fB0>fGoZ]rnht12l#=01lL=-jOoY;>s<k*U*6==I;[a5)-2:,e;9Y7shi%bGZl%"p:^I1LkWPo4No"+ZVe`p3]Ij96nJ#e\L[OR[c*!Pq^rr>MY)lu$LrsWjh3?;M?;FQ^[n/,Z/G8K%&nb<.Hh(4C06TEA)1`Al5&@2'.ZO?[A`$>-!@GAS-/_D3JghUJV[Wj^?pS;bROHPPd+e!egMT4gTEA:\+Cr5ml2Y2_*mY0F)rRWf/-qqc,O]YLBlqnBf0C($X+n31#"D;GFL/\i'Zad5mqg'#6?"^R]i*2.E_Ke:sC\W_7gKYI.'pm4T6VLI5*t^!C0G.Z#;WhDO*[8>(W3PFLn[W(:>\gI!`U+6.g"@%c@:)TR585/)Q_Aak5L%bp,ZI7*'t*W?;cT[I)AgqE!5UBBo3>uZKW[%*<H45*CL':cD979`SA5EmCmAjtbCP@%AQ#FAI&(2W.dO2Ti/_n_CJ;onBo"jJapstS_%,:_;(IE^0;Rq=UuR%&\t>)$kpE4Y%ER+]K:m2t51cW/)C+/f@.rb'LNTK&$_;.7X=S=4]ru<.0/)SGSEsa\RiV]qoY94=;-qgBok<.:Qg/Z$SXaeNZnA)X24@3BP+nm(c>-lB=of-Ma8)Z^o>VkC`b`4^BX+2umN'W,(O3fp'_n9cF6l*Z;aIbZDCW/7VW,Q1H#Tu9>)Ud>Cs>/&)i7G+=fZ-kUhr#u8q/.r>LT>%=X6?F/W(o,I\0AIeA"@3kHPat,FX>r:TUm#B2fZ$HF#&CKljl4mZnABF:.K.cMcVI<;:l?h"s0]f;6=nqc)WUfO:,*rSAI!n!e'pc\t>s^Jnd0Y(q8>g#-k,]6ht?)<<uK0>3QTBgamo(dYXVF0,#Pd_4@*1b`edKDt+l4rNeWV4$IOpNiLOiCBN0JA6d#",eqle<SJ5N@L0iCN52B\Z"9[X$<m]D\QWFf/S(PioD'Tj%[2~>endstream
+endobj
+13 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 817
+>>
+stream
+Gatm99lldX'YO<Em%K1[NN%Sa!$=80SL3C=7pVT_OrcG^NbJot"LlWLIs`?TM2?#[+6fG,"sJ.kqt:=+7MiQ.3!FU?hAgTU(XWq%3YKgXhFB0<B3l.ZE.mQ!&.W>8<#ikO/#+bGadjO["*gO&\A"lV)+.gd4_PEElp;*I_IXIhqZom%I&TCe"AI<1;2W%QQBW_f@@U-:Dn7Y"Ld!%E=FO8l%'<.a"<51)hd:r^dL'cgMq^UH3$0085;QH>'.Ck&W1JW#;&!B2S;a5Z70c/$]A<J%%mouP?V95]0^R5GeT:nS=g4.n>[#hG8bR=Kf;*A(-"X"s;NmB5Qr5='qd"U#nZ&Btl`V8c.Vr5Ee(H=5C1LT<:%Nt:R3lLEZe/OOD^FFn9%GOfcX^XV`/-)f3nR=%J##tXqs*)r0D-pBodn33KgmrqEZ,guBY&2R0;pcFGm@6i.UZZrpqBWZk7N[^%$&AVg<OF$PUM3HE`WV!>C%4hDtl29.Q[4_CD(P:LSI\,d7NXr5^]<j$(VGj_0bN]cP=b9L2lOZ?M52)-^:89S)N/dH\3u0]JPkBMmhdTp-O7c_WU7>2amt<L2o;laL25sapHFD922T3N;;q9,o,:6:1"Qtb?Vg,GhWtFC<\=:=oK?YdI=K3g<:U</?_#pF;8lL/jn5dh^sDBc!Kl%=fLGe"'rCWrO\m!c8"4!H8ddu[B"]5Fi^Uj"W9Tk>l#Cl(SDf`]Za8FUt.UH20t]id$AF!8o7*J?(SS>p%UtZi#D\[O2Bm=]j";[g,F+i'tQ489_*F:/$rQ%Vf)uKjATkG&m@L#49<8"~>endstream
+endobj
+14 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 984
+>>
+stream
+Gatn$gMbOp(rbD,=.C)F74cBfB0;F[@hP,6,(pL?EYGqP8F5=qN(X$<HqmlY=SG54WbQ#?Hp8XDcXH>-_hR'S"^Vmfp6pO9-l-3Q(SQ)3=2g;gqJhf)nA6<.Ed5f@H,<sT7uC?E&bE:ZcOf9E(Sl$Pk5-h6M^M"?L10'a*?ajBFKcFUVejNfq8iJQ,?2$pFKVDSAW:K=Yd`DDa!bh%4P?lXR/'#3HeD`11egIpRd.74\G>h4+5U9d`G$ogiY%+:qg%bApf&PJUWV84EW5q?@5sb$:=%B?pFk4_#l"R.b\1C34ONa*Z-`Rf%G8cEm/,'+#DL,A8g-m_JZB-S<gC$iX7"i=GHI<o:J)o.A-82hI]ZhJ/7aO9(RVC7COq@IJZdS5$@K"+M!&I,PLX8#;-@[Z8ZS'j7Waq;J9gYeXFrm?Q*%_%TVgCu)L+6j]':\c/XL4F>T$9/ll(1)gir^3eOUnJQ'Dg+apJMnL_>W[Bb#]Y9\^"=S2OX#-Fk>]QEbfd3m^U?>Pa8d-YqiGL<E=k\<XKLQB[-USV+(5,C^!*4p5"F0e;fKCDp0X>P4;<W40j<q2M%!Z[2-+VDkf]AEdR2o<6ZW))h4B2]k*,Qa1Zo9j*_S+LpCKaI$FMA@VjY5Kfqma;9WN'a9d#U`iqUQQ'"pEb@g&=K4;O=@beSYK6<&Yd'%MM2*U]AM%!FclR82^4F_9\cjBSX(M;MAM(Xj>C;4Hb>PFCW'">YRegW0.:)X7V\qc.Ki<&<J8bPAFk6N`_;-@5*rJ"@8,Naiai-j$rnj;,SXc$JU(jD-\K4sQIu\.VH$+_BHS<`g/XM@LhM?Y/*<7dbS>)q:(^fd>?8Qc:^#[2m[1RF^>=\3\e?WnHiSBu5(*$\13f]r!m6dP@S+"lF]b.59'VQO>%Bi.1CN-rhboCEb-+i2%_WH1M2.V&@KYWos8O6ssY(=jf;CGu;"Ko`]D5Xnf,BQ!em_d&lDmk??@/~>endstream
 endobj
 xref
-0 9
+0 15
 0000000000 65535 f 
 0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000524 00000 n 
-0000000592 00000 n 
-0000000853 00000 n 
-0000000912 00000 n 
+0000000122 00000 n 
+0000000229 00000 n 
+0000000341 00000 n 
+0000000451 00000 n 
+0000000556 00000 n 
+0000000761 00000 n 
+0000000966 00000 n 
+0000001171 00000 n 
+0000001240 00000 n 
+0000001520 00000 n 
+0000001592 00000 n 
+0000002770 00000 n 
+0000003678 00000 n 
 trailer
 <<
 /ID 
-[<cdef8af1a32964aa1a32e9b4a68c20f3><cdef8af1a32964aa1a32e9b4a68c20f3>]
+[<aca5b2025dd1de82529cbaf3793ccb53><aca5b2025dd1de82529cbaf3793ccb53>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
+/Info 10 0 R
+/Root 9 0 R
+/Size 15
 >>
 startxref
-1491
+4753
 %%EOF

@@ -1,0 +1,14 @@
+po,line,sku,desc,qty,unit,tax,billed_qty,received_qty,grn
+PO-1001,1,PKG-FILM-20,Packaging film rolls,40,85.0,18,0,40,GRN-7001
+PO-1001,2,PKG-WRAP-11,Pallet wrap,20,30.0,18,0,20,GRN-7001
+PO-1002,1,FRT-TRIP,Freight service (per trip),20,1000.0,0,8,20,GRN-7102
+PO-1003,1,MKT-Q4-PROD,Q4 campaign production,1,5084.75,18,1,1,GRN-6903
+PO-1004,1,CLD-HOST,Managed hosting package,1,2669.49,18,0,1,GRN-7210
+PO-1005,1,SW-LIC-ANN,Annual licence,1,7500.0,0,0,1,GRN-7301
+PO-1005,2,SW-IMP-SVC,Implementation services,5,500.0,0,0,5,GRN-7302
+PO-1006,1,VT-DRL-01,Industrial drill set,20,450.0,18,0,20,GRN-7410
+PO-1006,2,VT-GRD-02,Angle grinder,30,220.0,18,0,18,GRN-7411
+PO-1008,1,PKG-BOX-10,Corrugated shipping box,500,4.0,18,0,500,GRN-7520
+PO-1008,2,PKG-TAPE-05,Packing tape roll,200,1.5,18,0,200,GRN-7520
+PO-1009,1,CLD-RSV-01,"Reserved compute, annual",1,15254.24,18,0,1,GRN-7601
+PO-1011,1,PKG-CRATE-XL,Export crate (XL),50,199.0,0,0,50,GRN-7702

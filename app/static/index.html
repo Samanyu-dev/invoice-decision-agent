@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #cv{flex:1;min-width:0;position:relative;overflow:hidden;background:#000 radial-gradient(#ffffff1c 1px,transparent 1.3px) 0 0/24px 24px}
 #glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(#79F181 1.1px,transparent 1.5px) 0 0/24px 24px;opacity:.55}
 #scr{position:absolute;inset:0;overflow:hidden;cursor:grab}#scr.drag{cursor:grabbing}
-#stage{position:absolute;left:0;top:0;width:1760px;height:760px;transform-origin:0 0;will-change:transform}
+#stage{position:absolute;left:0;top:0;width:1800px;height:1130px;transform-origin:0 0;will-change:transform}
 #wires{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .wire{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.6;transition:stroke .4s}
 .wire.on{stroke:var(--lg);filter:drop-shadow(0 0 4px #79F181aa)}
@@ -70,7 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fv{background:#00000030;border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;font-size:15px;max-height:64px;overflow:hidden}
 .fv:after{content:"⌄";opacity:.8}
 .note{margin-top:10px;font-size:14px;color:#e6ffe6}
-#prog{right:16px;top:12px;width:230px;padding:10px 14px;z-index:4;border-radius:18px}#prog h5{font-size:15px!important;margin:0 0 8px!important}#prog .sl{height:16px;border-radius:8px}#prog .tk{font-size:10px;margin-top:4px}#prog .st{font-size:11px}
+#prog{right:16px;top:30px;width:230px;padding:10px 14px;z-index:4;border-radius:18px}#prog h5{font-size:15px!important;margin:0 0 8px!important}#prog .sl{height:16px;border-radius:8px}#prog .tk{font-size:10px;margin-top:4px}#prog .st{font-size:11px}
 #prog .st{font-size:13px;color:#ffffffaa}#prog h5{margin:2px 0 12px;font-weight:400;font-size:18px}
 .sl{height:44px;border-radius:12px;background:#00000040;position:relative;overflow:hidden}.sl i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffffff10,#ffffff55);border-right:2px solid #fff;transition:width .5s}
 .tk{display:flex;justify-content:space-between;font-size:12px;color:#ffffffb0;margin-top:6px}
@@ -153,6 +153,22 @@ tr.r{cursor:pointer}tr.r:hover td{background:#ffffff07}.num{text-align:right;fon
 @keyframes ti{from{opacity:0;transform:translateY(-8px)}}
 #drop{position:fixed;inset:14px;z-index:70;display:none;align-items:center;justify-content:center;background:#000d;font-size:28px;font-weight:300;border:2px dashed #79F181;border-radius:30px;color:var(--lg)}#drop.on{display:flex}
 .wp.real{color:#79F181;border-color:#79F18144}
+@media(max-width:1500px){#top h1{font-size:27px}#top h1 small{font-size:15px}.tag{display:none}}@media(max-width:1050px){#top h1{display:none}}
+.toast.ok{background:#0a160c;border-color:#79F18155;color:#d9ffe0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip.rk{color:#fff;border-color:#ffffff55;background:#00000026}.chip.rk.high{background:#ff5a5233}.chip.rk.medium{background:#f5b44033}.chip.rk.low{background:#79F18122}
+.acts{display:flex;gap:8px;margin-top:8px}.acts .pill{flex:1;text-align:center}
+textarea{width:100%;background:#0006;border:1px solid #ffffff33;border-radius:12px;color:#fff;font:inherit;font-size:13.5px;padding:10px 12px;resize:vertical;min-height:54px;outline:0;margin-top:6px}
+details.blk{border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:#0b0d0b;padding:2px 12px 8px}details.blk summary{margin:0;padding:11px 0 6px;font-size:13px;opacity:1;color:#cfd6d0}
+.fnd{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.4;padding:5px 0;color:#d8dfd9}.fnd i{width:18px;height:18px;border-radius:6px;flex:none;font-style:normal;font-size:11px;font-weight:700;text-align:center;line-height:18px;margin-top:1px}
+.sg{display:flex;gap:10px;font-size:13px;padding:4px 0;color:#d8dfd9}.sg span{color:var(--amber);font-variant-numeric:tabular-nums;width:30px;flex:none}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0;border-top:1px solid #ffffff0d}.kv span{color:#7b867d;white-space:nowrap}.kv b{font-weight:400;text-align:right;word-break:break-word}
+table.mini{font-size:12.5px}table.mini td{padding:7px 4px}table.mini th{padding:4px}table.mini small{display:block;color:#7b867d;font-size:11.5px}
+.au{font-size:13px;padding:6px 0;border-top:1px solid #ffffff0d}.au small{display:block;color:#7b867d;font-size:11.5px}
+.flt{display:flex;gap:6px;margin-bottom:12px}.flt button{background:#0f120f;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:12.5px;color:#aab3ac}.flt button.on{background:#1d2a1d;color:var(--lg);border-color:#79F18144}
+.rsk{font-variant-numeric:tabular-nums;font-size:12px;color:#8d978f}.rsk.high{color:var(--red)}.rsk.medium{color:var(--amber)}
+td.why{color:#8d978f;max-width:230px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;border-top:0;font-size:13px}
+.sumbar{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:14px;color:#cfd6d0}.sumbar b{font-size:22px;font-weight:300}
+
 </style></head><body>
 <input type="file" id="file" accept="application/pdf" hidden>
 <div id="island" class="idle"><div class="isl-top"><span class="idot"></span><div class="itx"><b id="iTitle">Invoice Agent</b><span id="iSub">Ready — pick an invoice or drop a PDF</span></div><span class="itime" id="iTime">00:00</span><span id="iChip"></span></div>
@@ -167,7 +183,7 @@ tr.r{cursor:pointer}tr.r:hover td{background:#ffffff07}.num{text-align:right;fon
   <div id="body">
   <div id="cv">
    <div id="glow"></div>
-   <div id="scr"><div id="stage"><svg id="wires" width="1760" height="760"></svg></div></div>
+   <div id="scr"><div id="stage"><svg id="wires" width="1800" height="1130"></svg></div></div>
    <div id="insp" hidden></div><div class="gcard" id="prog"></div>
    <div id="dock">
     <div id="tool">
@@ -181,25 +197,31 @@ tr.r{cursor:pointer}tr.r:hover td{background:#ffffff07}.num{text-align:right;fon
    </div>
   </div>
   <aside id="side"><div id="sbox"><div id="stabs"><button data-p="next" class="on">Next</button><button data-p="node">Node</button><button data-p="result">Result</button><button data-p="pdf">PDF</button></div><div id="sb"></div></div></aside>
-  <div class="page" id="pExec"><div class="kpis" id="kpis"></div><div class="g2"><div class="box"><h3>Executions <small style="color:#7b867d">· click a row to replay</small></h3><div id="tbl"></div></div><div class="box"><h3>PO ledger</h3><div id="ledger"></div></div></div></div>
+  <div class="page" id="pExec"><div class="kpis" id="kpis"></div><div class="g2"><div class="box"><h3>Executions <small style="color:#7b867d">· click a row to replay</small></h3><div id="tbl"></div></div><div><div class="box" style="margin-bottom:18px"><h3>Payment schedule</h3><div id="pays"></div></div><div class="box"><h3>PO ledger</h3><div id="ledger"></div></div></div></div></div>
   <div class="page" id="pTests"><div class="box"><div style="display:flex;align-items:center;margin-bottom:12px"><h3 style="margin:0;flex:1">Edge-case test suite <small style="color:#7b867d">· resets data, runs every sample, compares to expected</small></h3><button class="pill act" id="runTests">Run all tests</button></div><div id="tests"></div></div></div>
  </div>
 </div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const SAMPLE={"01":["Happy path","Exact PO match → approve","approved"],"02":["Split PO","Partial billing · date “20 Dec 2026” → approve","approved"],"03":["Over-billing","Exceeds part-billed PO → reject","rejected"],"04":["Duplicate invoice","Reformatted number → reject","rejected"],"05":["No PO on invoice","Implied match · date “22/12/2026” → review","review"],"06":["Scanned image PDF","No text layer → review","review"],"07":["Amount variance","2.6% over PO → review","review"],"08":["Blocked vendor","Not payable → reject","rejected"],"09":["Missing fields","No number/date → review + email","review"],"10":["Tax ID mismatch","Wrong GSTIN → review","review"],"11":["Foreign currency","EUR invoice, USD PO → review","review"],"12":["Stale invoice","Dated Feb 2025 → review","review"]};
-const IC={intake:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',text:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/>',extract:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',vendor:'<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/>',po:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',dup:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',validate:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/>',decide:'<path d="M12 3v18M5 7l7-4 7 4M5 7l-3 8a4 4 0 0 0 6 0zM19 7l-3 8a4 4 0 0 0 6 0z"/>'};
-const ND=[["intake",40,80,"sq","When invoice received"],["text",400,80,"wide","Read PDF","Text layer"],["extract",800,80,"wide","Field Extractor","Extraction agent"],["vendor",1230,80,"wide","Vendor Master","Approved list"],
-["po",120,500,"sq","PO Ledger"],["dup",500,500,"wide","Duplicate Check","Invoice fingerprint"],["validate",950,500,"sq","Math Check"],["decide",1330,500,"wide","Decision","Approve · Review · Reject"]];
-const DESC={intake:"Receives the invoice file, confirms it opens as a PDF, and records its size and page count. Password-protected, corrupt or empty files are rejected and the sender is asked to resend.",
-text:"Pulls the machine-readable text layer out of the PDF. If there is none (a scanned image) the run stops here and goes to a human rather than guessing at the numbers.",
-extract:"Finds the vendor, invoice number, date (ISO, “20 Dec 2026”, “22/12/2026”, “January 5, 2026”…), PO reference, subtotal, tax, total, currency, tax ID and line items. Flags missing or unreadable fields, future-dated or stale (>180 days) invoices, and non-USD currency.",
-vendor:"Matches the vendor name (fuzzy, ≥85%) against the approved vendor master. Unknown or blocked vendors are rejected. If the invoice shows a tax ID it must equal the one on file — a mismatch is a payment-fraud signal and goes to review.",
-po:"Finds the purchase order — from the explicit reference, or inferred from vendor + amount — and compares the invoice total with the PO's open balance. Within balance or ≤1% over: fine. 1–5% over: human review. More than 5% over: reject.",
-dup:"Normalises the invoice number (drops prefixes, zeros, punctuation) and checks earlier invoices from the same vendor. Same number = reject. Same amount and date under a different number = review.",
-validate:"Checks that line items add up to the subtotal and that subtotal + tax equals the total. Bundled invoices with embedded tax can only be checked on the total.",
-decide:"Combines every finding: any reject → reject; any review → human review; otherwise approve and deduct the amount from the PO balance. Drafts the vendor email when information is missing."};
-const WL=["pdf","text","fields","vendor","PO","dup check","totals"]; // placeholders until a run fills in real values
+const SAMPLE={"01":["Happy path","3-page invoice · exact PO, price and receipt match → straight-through","approved"],"02":["Split PO","Partial billing of a part-billed PO · date “20 Dec 2026”","approved"],"03":["Over-billing","Bills 13 trips, 5 left on the PO → reject","rejected"],"04":["Duplicate invoice","Same invoice re-sent as “INV 0088213” → reject","rejected"],"05":["No PO on invoice","Bundled invoice, PO inferred from vendor + amount","review"],"06":["Scanned image PDF","No text layer → a person, no guessing","review"],"07":["Unlisted line + overage","Extra “Priority support” line not on the PO, 2.6% over","review"],"08":["Blocked vendor","Vendor is on the blocked list → reject","rejected"],"09":["Missing fields","No invoice number or date → review + vendor email","review"],"10":["Tax ID mismatch","GSTIN differs from the vendor master","review"],"11":["Foreign currency","EUR invoice against a USD PO","review"],"12":["Stale invoice","300 days old → confirm still payable","review"],"13":["Three-way mismatch","Bills 30 grinders, only 18 received","review"],"14":["Bank details changed","New bank account + “our details have changed”","review"],"15":["Price creep","Total matches the PO, but a unit price is +15%","review"],"16":["High-value approval","$18,000 → Finance Manager sign-off, then you approve","review"],"17":["Credit note","Credit applied to PO-1002, balance reduced","approved"],"18":["Statement, not invoice","Statement of account → rejected as non-payable","rejected"],"19":["Just under the limit","New vendor, $9,950, Sunday date → fraud-risk hold","review"],"20":["Line math error","10 × $450 billed as $4,950","review"]};
+const IC={intake:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',text:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/>',extract:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',vendor:'<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/>',po:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',dup:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',validate:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/>',decide:'<path d="M12 3v18M5 7l7-4 7 4M5 7l-3 8a4 4 0 0 0 6 0zM19 7l-3 8a4 4 0 0 0 6 0z"/>',lines:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6l1.2 1.2L6.5 5M3 12l1.2 1.2L6.5 11M3 18l1.2 1.2L6.5 17"/>',grn:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',risk:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/>',route:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M8 5h3a5 5 0 0 1 5 5M8 19h3a5 5 0 0 0 5-5"/>',post:'<path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M8 9h6M8 13h6M21 8v7M19 13l2 2 2-2"/>'};
+const ND=[["intake",40,70,"sq","When invoice received"],["text",330,70,"wide","Read & Classify","Text layer · document type"],["extract",740,70,"wide","Field Extractor","Header · lines · bank"],["vendor",1160,70,"wide","Vendor & Bank Check","Master · tax ID · account"],
+["po",100,480,"sq","PO Ledger"],["lines",400,480,"wide","Line Matcher","SKU · price · quantity"],["grn",820,480,"wide","Goods Receipt","Three-way match"],["dup",1240,480,"wide","Duplicate Check","File · number · amount"],
+["validate",40,890,"sq","Math & Tax Check"],["risk",330,890,"wide","Risk Scoring","Fraud signals 0–100"],["route",700,890,"wide","Approval Routing","Authority · GL · payment"],["decide",1070,890,"wide","Decision","Approve · Review · Reject"],["post",1440,890,"wide","Posting & Payment","Journal · PO · schedule"]];
+const DESC={intake:"Receives the file, confirms it opens as a PDF, and records its size, page count and a SHA-256 fingerprint. Password-protected, corrupt or empty files are rejected and the sender is asked to resend.",
+text:"Pulls the machine-readable text from every page and classifies the document: tax invoice, credit note, statement of account or something else. Statements and unrecognised documents are rejected as non-payable; scanned images go to a person rather than being guessed at.",
+extract:"Finds the vendor, invoice number, date (ISO, “20 Dec 2026”, “22/12/2026”…), due date, payment terms (incl. early-pay such as 2/10 Net 30), PO and goods-receipt references, every line item with SKU, quantity, unit price and tax rate, discount, shipping, tax, total, currency, tax ID and the bank details printed on the invoice. Flags missing, unreadable, future-dated or stale (>180 days) fields.",
+vendor:"Matches the vendor (fuzzy ≥85%) against the vendor master: unknown or blocked vendors are rejected. Then verifies the tax ID, and the bank account, IFSC and payee name against what is on file. A changed bank account is the most common payment-fraud pattern, so it holds payment for a call-back. Also scores vendor age and risk tier.",
+po:"Finds the purchase order — from the explicit reference, or inferred from vendor + amount — and compares the total with the PO's open balance. ≤1% over: fine. 1–5% over: human review. More than 5% over: reject. Credit notes are checked against what has been billed.",
+lines:"Compares every invoice line with the PO's lines, by SKU first and description as a fallback. Flags lines that are not on the PO, unit prices more than 2% above the agreed PO price (even when the total looks fine), and quantities beyond what is still open on the PO line.",
+grn:"The “three-way match”: invoice vs PO vs goods receipt. For each line, quantity billed must not exceed what was received and not yet billed. Paying for goods that never arrived is one of the costliest AP errors.",
+dup:"Three tests: the file's SHA-256 fingerprint (the exact same PDF twice), the invoice number normalised for prefixes, zeros and punctuation (“INV 0088213” = “INV-88213”), and same vendor + amount + date under a different number. Same file or number rejects; amount+date goes to review.",
+validate:"Re-does the arithmetic: qty × unit price per line, lines sum to subtotal, tax recomputed from each line's rate, subtotal − discount + shipping + tax = total. Also checks the tax rate against the vendor's registration and the due date against contract terms.",
+risk:"Adds up fraud and error signals into a 0–100 score: changed bank details, tax-ID mismatch, brand-new vendor, amount just under the approval limit, round numbers, weekend dates, first-ever invoice, inferred PO, open exceptions. 50+ holds payment; 25–49 escalates approval one level.",
+route:"Applies the approval authority matrix to the total: up to $10k is auto-approved, up to $50k needs the Finance Manager, above that the CFO. Also assigns GL accounts and the PO's cost centre per line, and schedules payment — including early-pay discount capture.",
+decide:"Combines every finding: any reject → reject; any review → a person decides; otherwise approve. Drafts the vendor email listing exactly what is missing. People can approve or reject parked invoices from the Result tab.",
+post:"Approved: books a balanced journal entry (expense, input tax, accounts payable), updates the PO and PO-line balances and schedules the payment. Review: parks it in the exception queue — nothing is posted until a person approves. Rejected: blocked."};
+const WL=["pdf","text","fields","vendor","PO","lines","receipt","dup check","totals","risk","approver","decision"]; // placeholders until a run fills in real values
 const SZ=k=>k=="sq"?[120,120]:[250,120];
 let run=null,poll=null,sel=null,ptab="next",tab="edit",zoomMul=1,t0=0,tint=null,samples=[],mouse=null,hov=null;
 
@@ -211,8 +233,8 @@ function build(){
     d.onclick=()=>{if(dragged)return;sel=k;ptab="node";render();focus(k)};d.onmouseenter=()=>{hov=k;glow()};d.onmouseleave=()=>{hov=null;glow()};st.appendChild(d)});
   const C=k=>{const n=ND.find(a=>a[0]==k),[w,h]=SZ(n[3]);return{l:[n[1],n[2]+60],r:[n[1]+w+14,n[2]+60],t:[n[1]+7+w/2,n[2]],b:[n[1]+7+w/2,n[2]+h+14]}};
   let h="",W=[];
-  for(let i=0;i<7;i++){const a=C(ND[i][0]),b=C(ND[i+1][0]);let p,s,e,v=false;
-    if(i==3){s=a.b;e=b.t;p=`M${s} C${s[0]},${s[1]+230} ${e[0]},${e[1]-230} ${e}`;v=true}
+  for(let i=0;i<ND.length-1;i++){const a=C(ND[i][0]),b=C(ND[i+1][0]);let p,s,e,v=false;
+    if(ND[i+1][2]>ND[i][2]){s=a.b;e=b.t;p=`M${s} C${s[0]},${s[1]+230} ${e[0]},${e[1]-230} ${e}`;v=true}
     else{s=a.r;e=b.l;const dx=Math.max(40,(e[0]-s[0])/2);p=`M${s} C${s[0]+dx},${s[1]} ${e[0]-dx},${e[1]} ${e}`}
     h+=`<path class="wire" id="w${i}" d="${p}"/>`;W.push({s,e,v})}
   const tri=(p,v,end)=>v?(end?`${p[0]-7},${p[1]-9} ${p[0]+7},${p[1]-9} ${p[0]},${p[1]}`:`${p[0]-7},${p[1]-9} ${p[0]+7},${p[1]-9} ${p[0]},${p[1]}`):`${p[0]-9},${p[1]-7} ${p[0]},${p[1]} ${p[0]-9},${p[1]+7}`;
@@ -234,7 +256,7 @@ let cam={x:0,y:0,k:1},camFollow=true,lastFocus=null,dragged=false,dr=null;const 
 function applyCam(anim){stg.style.transition=anim?"transform .55s cubic-bezier(.4,.05,.2,1)":"none";stg.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;
   if(anim){const t=performance.now();(function f(){glow();if(performance.now()-t<650)requestAnimationFrame(f)})()}else glow()}
 const VP=()=>{const r=cvEl.getBoundingClientRect();return[r.width,Math.max(200,r.height-160)]};
-function fitAll(now){const[W,H]=VP(),k=Math.min(1,(W-60)/1620,(H-20)/660);cam.k=k;cam.x=(W-1620*k)/2-20*k;cam.y=(H-660*k)/2-40*k+20;applyCam(!now)}
+function fitAll(now){const[W,H0]=VP(),H=H0-90,k=Math.min(1,(W-60)/1740,(H-20)/1090);cam.k=k;cam.x=(W-1740*k)/2-20*k;cam.y=(H-1090*k)/2-40*k+20+90;applyCam(!now)}
 function focus(key){const n=ND.find(a=>a[0]==key),[W,H]=VP(),k=.9;cam.k=k;cam.x=W/2-(n[1]+(SZ(n[3])[0]+14)/2)*k;cam.y=H/2-(n[2]+60)*k;applyCam(true)}
 function follow_cam(act){if(!camFollow||tab!="edit")return;if(act&&act.key!==lastFocus){lastFocus=act.key;focus(act.key)}}
 function zoomAt(f,px,py){const k2=Math.min(2,Math.max(.2,cam.k*f));cam.x=px-(px-cam.x)*k2/cam.k;cam.y=py-(py-cam.y)*k2/cam.k;cam.k=k2}
@@ -246,14 +268,13 @@ cvEl.addEventListener("wheel",e=>{if(e.target.closest("#dock"))return;e.preventD
   if(e.ctrlKey||e.metaKey){const r=cvEl.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top)}else{cam.x-=e.deltaX;cam.y-=e.deltaY}applyCam(false)},{passive:false});
 $("#zi").onclick=()=>{const[W,H]=VP();zoomAt(1.2,W/2,H/2);applyCam(true)};$("#zo").onclick=()=>{const[W,H]=VP();zoomAt(1/1.2,W/2,H/2);applyCam(true)};$("#zr").onclick=()=>{camFollow=false;fb();fitAll()};
 $("#bFol").onclick=()=>{camFollow=!camFollow;fb();if(camFollow){lastFocus=null;follow_cam(run&&run.stages.find(s=>s.status=="running"))}};
-function fit(){if(!run||run.status=="done")fitAll(true)}
 // ---- node explainer (right panel) ----
 const NST={ok:["DONE","approved"],warn:["NEEDS A HUMAN","review"],fail:["BLOCKED","rejected"],running:["RUNNING","running"],pending:["NOT RUN YET","running"],skip:["SKIPPED","running"]};
 function nodeView(){const sb=$("#sb");document.querySelectorAll("#stabs button").forEach(b=>b.className=b.dataset.p=="node"?"on":"");sb.style.padding="16px";
   const S=run?run.stages:ND.map(n=>({key:n[0],status:"pending",lines:[]})),act=S.find(s=>s.status=="running"),last=run&&[...S].reverse().find(s=>["ok","warn","fail"].includes(s.status)),
    key=sel||(act&&act.key)||(last&&last.key)||"intake",i=ND.findIndex(n=>n[0]==key),n=ND[i],st=S[i],[lab,cls]=NST[st.status];
   const happ=st.lines.length?`<ul class="happ">${st.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:`<p class="dsc" style="color:#7b867d">${!run?"Run an invoice to see what happened here.":st.status=="skip"?"Skipped — an earlier step already stopped the run.":st.status=="running"?"Working on it…":"Waiting for earlier steps…"}</p>`;
-  const h=`<div class="ncard ${st.status}"><div class="hd"><svg viewBox="0 0 24 24">${IC[key]}</svg><div><small>STEP ${i+1} OF 8</small><h3>${esc(n[4])}</h3></div><span class="chip ${cls}">${lab}</span></div></div>
+  const h=`<div class="ncard ${st.status}"><div class="hd"><svg viewBox="0 0 24 24">${IC[key]}</svg><div><small>STEP ${i+1} OF ${ND.length}</small><h3>${esc(n[4])}</h3></div><span class="chip ${cls}">${lab}</span></div></div>
    <div class="sec">WHAT THIS STEP DOES</div><p class="dsc">${DESC[key]}</p>
    <div class="sec">${run?"WHAT HAPPENED":"WHAT HAPPENS"}</div>${happ}
    <div class="sec">RUN SO FAR</div>${S.map((x,j)=>`<div class="tl ${x.key==key?"sel":""}" data-k="${x.key}"><span class="dot ${x.status}"></span><div>${esc(ND[j][4])}<small>${esc(x.lines[0]||SUB[x.status]||"—")}</small></div></div>`).join("")}`;
@@ -267,14 +288,14 @@ function render(){
     n.className=`node ${ND[i][3]} ${s.status}${s.key=="decide"?" final":""}${cur==s.key&&run?" sel":""}`;
     n.querySelector(".bdg").textContent={ok:"✓",warn:"!",fail:"✕"}[s.status]||"";
     const cap=n.querySelector(".cap");if(cap)cap.textContent=ND[i][4]+(s.status=="skip"?" (Skipped)":"");
-    if(i<7){const p=$("#wp"+i);if(p){p.textContent=s.out||WL[i];p.classList.toggle("real",!!s.out)}const fin=["ok","warn","fail"].includes(s.status),w=$("#w"+i);
+    if(i<ND.length-1){const p=$("#wp"+i);if(p){p.textContent=s.out||WL[i];p.classList.toggle("real",!!s.out)}const fin=["ok","warn","fail"].includes(s.status),w=$("#w"+i);
       w.setAttribute("class","wire"+(fin?(S[i+1].status=="running"?" live":" on"):""));
       ["ps","pe"].forEach(p=>$("#"+p+i).setAttribute("class","port"+(fin?" on":"")))}});
   const cs=S.find(s=>s.key==cur),nd=ND.find(n=>n[0]==cur);
   let rows="";(cs.lines||[]).slice(0,6).forEach(l=>{const m=l.match(/^([^:]{2,22}):\s*(.+)$/);rows+=m?`<div class="fl">${esc(m[1])}</div><div class="fv">${esc(m[2])}</div>`:`<div class="note">${esc(l)}</div>`});
   $("#insp").innerHTML=`<h4><svg viewBox="0 0 24 24">${IC[cur]}</svg>${esc(nd[4])}<i>${{ok:"✓",warn:"!",fail:"✕",running:"…"}[cs.status]||""}</i></h4>${rows||`<div class="note">${run?(cs.status=="skip"?"Skipped — an earlier step already stopped the run.":"Waiting for this step…"):"Pick an invoice and press Test workflow. Each step's findings show here."}</div>`}`;
-  const done=S.filter(s=>["ok","warn","fail","skip"].includes(s.status)).length,pc=Math.round(100*done/8);
-  $("#prog").innerHTML=`<div class="st">Step ${run?Math.min(8,done+(act?1:0)):0}/8</div><h5>Pipeline ▸ ${run?(run.decision?run.decision.toUpperCase():"RUNNING"):"IDLE"}</h5><div class="sl"><i style="width:${pc}%"></i></div><div class="tk"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>`;
+  const done=S.filter(s=>["ok","warn","fail","skip"].includes(s.status)).length,pc=Math.round(100*done/ND.length);
+  $("#prog").innerHTML=`<div class="st">Step ${run?Math.min(ND.length,done+(act?1:0)):0}/${ND.length}</div><h5>Pipeline ▸ ${run?(run.decision?run.decision.toUpperCase():"RUNNING"):"IDLE"}</h5><div class="sl"><i style="width:${pc}%"></i></div><div class="tk"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>`;
   $("#runName").textContent=run?run.filename.replace(/^\d+_/,"").replace(".pdf",""):"No run yet";
   const ln=(act||S.find(s=>s.key=="decide"));$("#logline").textContent=run?`Latest logs from ${ND.find(n=>n[0]==ln.key)[4]} node — ${ln.lines[0]||"working…"}`:"Latest logs from Decision node — waiting for a run";
   island(S,act);follow_cam(act);side();glow();
@@ -282,22 +303,47 @@ function render(){
 function island(S,act){const I=$("#island"),dn=run&&run.decision,c={approved:"ok",review:"warn",rejected:"fail"}[dn],n=S.filter(s=>["ok","warn","fail","skip"].includes(s.status)).length;
   I.className=(!run?"idle":dn?"done "+c:"run")+(I.classList.contains("pin")?" pin":"");
   $("#iTitle").textContent=run?run.filename.replace(/^\d+_/,"").replace(".pdf",""):"Invoice Agent";
-  $("#iSub").textContent=!run?"Ready — pick an invoice or drop a PDF":dn?run.result.summary:act?`Step ${n+1}/8 · ${ND.find(x=>x[0]==act.key)[4]}`:"Starting…";
-  $("#iChip").innerHTML=dn?`<span class="chip ${dn}">${dn.toUpperCase()}</span>`:"";$("#iBar").style.width=(run?Math.round(100*n/8):0)+"%";
+  $("#iSub").textContent=!run?"Ready — pick an invoice or drop a PDF":dn?run.result.summary:act?`Step ${n+1}/${ND.length} · ${ND.find(x=>x[0]==act.key)[4]}`:"Starting…";
+  $("#iChip").innerHTML=dn?`<span class="chip ${dn}">${dn.toUpperCase()}</span>`:"";$("#iBar").style.width=(run?Math.round(100*n/ND.length):0)+"%";
   if(!run)$("#iTime").textContent="00:00"}
-function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;$("#toasts").appendChild(d);setTimeout(()=>d.remove(),6000)}
+function toast(m,ok){const d=document.createElement("div");d.className="toast"+(ok?" ok":"");d.textContent=m;$("#toasts").appendChild(d);setTimeout(()=>d.remove(),6000)}
 $("#island").onclick=e=>{if(!e.target.closest("button"))$("#island").classList.toggle("pin")};
+const FLC={reject:["✕","#ff5a52"],review:["!","#f5b440"],info:["i","#8d978f"]};
+const kv=a=>a.filter(x=>x[1]!=null&&x[1]!==""&&x[1]!==false).map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+const hm=t=>new Date(t*1000).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+function resultView(sb){const r=run.result,F=run.fields||{},rk=F.risk,rt=F.route;let h="";
+  if(r){h+=`<div class="dec ${r.decision}"><h2>${r.decision.toUpperCase()}</h2><p>${esc(r.summary)}</p><p class="nx">→ ${esc(r.next)}</p>`;
+   if(rk)h+=`<div class="chips"><span class="chip rk ${rk.band}">RISK ${rk.score}/100 · ${rk.band.toUpperCase()}</span>${rt?`<span class="chip rk">${esc(rt.role)}</span>`:""}</div>`;
+   if(r.email)h+=`<details open><summary>Drafted message to vendor</summary><pre>${esc(r.email)}</pre></details>`;
+   if(r.decision=="review"&&run.status=="done")h+=`<div class="sec" style="color:#ffffffaa;margin-top:14px">YOUR DECISION</div><textarea id="hnote" placeholder="Note for the audit trail (optional)"></textarea><div class="acts"><button class="pill act" id="hApp">Approve &amp; post</button><button class="pill" id="hRej">Reject</button></div>`;
+   h+=`<button class="pill" style="margin-top:12px" id="retry">↻ Run again</button></div>`}
+  const fl=run.flags||[];if(fl.length)h+=`<details class="blk" open><summary>Findings (${fl.length})</summary>${fl.map(f=>`<div class="fnd"><i style="background:${FLC[f.level][1]}22;color:${FLC[f.level][1]}">${FLC[f.level][0]}</i><span>${esc(f.text)}</span></div>`).join("")}</details>`;
+  if(rk&&rk.signals.length)h+=`<details class="blk" open><summary>Risk signals · ${rk.score}/100</summary>${rk.signals.map(x=>`<div class="sg"><span>+${x.pts}</span>${esc(x.text)}</div>`).join("")}</details>`;
+  const L=F.line_results&&F.line_results.length?F.line_results:(F.items||[]).map((x,i)=>({n:i+1,...x,status:"ok"}));
+  if(L.length)h+=`<details class="blk" open><summary>Lines vs PO (${L.length})</summary><table class="mini"><tr><th>#</th><th>Item</th><th class="num">Qty</th><th class="num">Unit</th><th></th></tr>${L.map(x=>`<tr><td>${x.n}</td><td>${esc(x.sku||"")}<small>${esc(x.desc)}</small></td><td class="num">${x.qty}</td><td class="num">${$$(x.unit)}</td><td><span class="chip ${x.status=="ok"&&!x.grn_short?"approved":"review"}">${x.grn_short?"short "+x.grn_short:x.status=="ok"?"✓":x.status}</span></td></tr>`).join("")}</table></details>`;
+  h+=`<details class="blk"><summary>Extracted data</summary>${kv([["Document",F.doc_type&&F.doc_type.replace("_"," ")],["Vendor",F.vendor],["Number",F.invoice_no],["Date",F.date],["Due",F.due_date],["Terms",F.terms],["PO",F.po],["Receipt",F.grn],["Currency",F.currency],["Subtotal",F.subtotal!=null&&$$(F.subtotal)],["Discount",F.discount&&$$(F.discount)],["Shipping",F.shipping&&$$(F.shipping)],["Tax",F.tax!=null&&$$(F.tax)],["Total",F.total!=null&&$$(F.total)],["Tax ID",F.tax_id],["Bank",F.bank_acct&&((F.bank_name||"")+" ····"+F.bank_acct.slice(-4))],["Confidence",F.confidence!=null&&F.confidence+"%"]])}</details>`;
+  if(F.coding&&F.coding.length)h+=`<details class="blk"><summary>GL coding &amp; payment</summary>${F.coding.map(x=>`<div class="kv"><span>${x.gl} · ${esc(x.name)}</span><b>${$$(x.amount)}</b></div>`).join("")}${F.payment&&F.payment.due?kv([["Cost centre",F.coding[0].cost_center],["Payment due",F.payment.due],["Pay by",F.payment.pay_by],["Early-pay saving",F.payment.discount?$$(F.payment.discount):""]]):""}</details>`;
+  if(F.journal&&F.journal.length)h+=`<details class="blk" open><summary>Journal entry ${F.je||""}</summary><table class="mini"><tr><th>Account</th><th class="num">Dr</th><th class="num">Cr</th></tr>${F.journal.map(x=>`<tr><td>${x.account}<small>${esc(x.name)}</small></td><td class="num">${x.debit?$$(x.debit):""}</td><td class="num">${x.credit?$$(x.credit):""}</td></tr>`).join("")}</table></details>`;
+  if(run.audit&&run.audit.length)h+=`<details class="blk"><summary>Audit trail (${run.audit.length})</summary>${run.audit.map(a=>`<div class="au"><small>${hm(a.ts)} · ${esc(a.actor)}</small>${esc(a.event)}${a.detail?`<small>${esc(a.detail)}</small>`:""}</div>`).join("")}</details>`;
+  h+=`<div class="sec">STEP LOG</div>`;
+  run.stages.forEach(s=>h+=`<div class="stp ${s.key==sel?"sel":""}" data-k="${s.key}"><h6><span class="dot ${s.status}"></span>${esc(ND.find(n=>n[0]==s.key)[4])}<span style="margin-left:auto;color:#7b867d;font-size:11px">${SUB[s.status]}</span></h6>${s.lines.length?`<ul>${s.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}</div>`);
+  sb.innerHTML=h;const rb=$("#retry");if(rb)rb.onclick=()=>startUrl("/api/retry?id="+run.id,{method:"POST"});
+  if($("#hApp")){$("#hApp").onclick=()=>decide("approve");$("#hRej").onclick=()=>decide("reject")}
+  sb.querySelectorAll(".stp").forEach(e=>e.onclick=()=>{sel=e.dataset.k;render()})}
+async function decide(a){const note=($("#hnote")||{}).value||"",rk=run.fields.risk;
+  if(a=="approve"&&rk&&rk.band=="high"&&!confirm("This invoice has a HIGH fraud-risk score ("+rk.score+"/100). Approve and post it anyway?"))return;
+  let r,j={};try{r=await fetch("/api/decide",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:run.id,action:a,note})});j=await r.json()}catch(e){return toast("Can't reach the server.")}
+  if(!r.ok)return toast(j.error||"Could not record the decision.");
+  toast(a=="approve"?"Approved and posted to the ledger.":"Rejected — nothing posted.",true);await load(run.id);ptab="result";side()}
+
 function side(){if(ptab=="node")return nodeView();side0()}
 function side0(){
   const sb=$("#sb");document.querySelectorAll("#stabs button").forEach(b=>b.className=b.dataset.p==ptab?"on":"");sb.style.padding=ptab=="pdf"?"10px":"16px";
   if(ptab=="pdf"){sb.innerHTML=run?`<iframe src="/files/${encodeURIComponent(run.filename)}"></iframe>`:'<div class="empty">No run yet.</div>';return}
-  if(ptab=="result"){if(!run){sb.innerHTML='<div class="empty">No run yet.</div>';return}
-    let h="";const r=run.result;if(r)h+=`<div class="dec ${r.decision}"><h2>${r.decision.toUpperCase()}</h2><p>${esc(r.summary)}</p><p class="nx">→ ${esc(r.next)}</p>${r.email?`<details open><summary>Drafted message to vendor</summary><pre>${esc(r.email)}</pre></details>`:""}<button class="pill" style="margin-top:12px" id="retry">↻ Run again</button></div>`;
-    run.stages.forEach(s=>h+=`<div class="stp ${s.key==sel?"sel":""}" data-k="${s.key}"><h6><span class="dot ${s.status}"></span>${esc(ND.find(n=>n[0]==s.key)[4])}<span style="margin-left:auto;color:#7b867d;font-size:11px">${SUB[s.status]}</span></h6>${s.lines.length?`<ul>${s.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}</div>`);
-    sb.innerHTML=h;const rb=$("#retry");if(rb)rb.onclick=()=>startUrl("/api/retry?id="+run.id,{method:"POST"});sb.querySelectorAll(".stp").forEach(e=>e.onclick=()=>{sel=e.dataset.k;render()});return}
+  if(ptab=="result"){if(!run){sb.innerHTML='<div class="empty">No run yet.</div>';return}resultView(sb);return}
   const q=(window._q||"").toLowerCase();
   sb.innerHTML=`<h3>What happens next?</h3><div class="srch">⌕<input id="q" placeholder="Search invoices…" value="${esc(window._q||"")}"></div>`+
-   samples.filter(s=>!q||SAMPLE[s.slice(0,2)].join(" ").toLowerCase().includes(q)).map(s=>{const m=SAMPLE[s.slice(0,2)];return `<div class="row ${s.startsWith("01")?"hap":""}" data-s="${s}"><span class="ic2">${s.startsWith("01")?"✓":"▤"}</span><div class="tx"><b>${m[0]}</b><small>${m[1]}</small></div><span class="ar">→</span></div>`}).join("");
+   samples.filter(s=>!q||SAMPLE[s.slice(0,2)].join(" ").toLowerCase().includes(q)).map(s=>{const m=SAMPLE[s.slice(0,2)];const ex=m[2],ic={approved:["✓","#79F181"],review:["!","#f5b440"],rejected:["✕","#ff5a52"]}[ex];return `<div class="row" data-s="${s}"><span class="ic2" style="color:${ic[1]}">${ic[0]}</span><div class="tx"><b>${m[0]}</b><small>${m[1]}</small></div><span class="ar">→</span></div>`}).join("");
   $("#q").oninput=e=>{window._q=e.target.value;const p=e.target.selectionStart;side();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
   sb.querySelectorAll(".row").forEach(r=>r.onclick=()=>{$("#sample").value=r.dataset.s;go(r.dataset.s)});
 }
@@ -309,7 +355,7 @@ async function startUrl(url,opt){let r;try{r=await fetch(url,opt)}catch(e){toast
   if(!r.ok){let m="Something went wrong.";try{m=(await r.json()).error||m}catch(e){}toast(m);return}
   const{id}=await r.json();$("#goBtn").disabled=$("#bRun").disabled=true;const x=await follow(id);$("#goBtn").disabled=$("#bRun").disabled=false;return x}
 const start=(q,o)=>startUrl("/api/run"+q,o);
-const go=s=>start("?sample="+encodeURIComponent(s||$("#sample").value),{method:"POST"});
+const go=(s,fast)=>start("?sample="+encodeURIComponent(s||$("#sample").value)+(fast?"&fast=1":""),{method:"POST"});
 $("#goBtn").onclick=()=>go();$("#bRun").onclick=()=>go();
 const pick=()=>$("#file").click();$("#rUp").onclick=pick;$("#bUp").onclick=pick;
 function upload(f){if(!f)return;setTab("edit");if(!/\.pdf$/i.test(f.name)&&f.type!="application/pdf")return toast("That isn't a PDF — please use an invoice PDF.");
@@ -321,24 +367,28 @@ addEventListener("dragleave",()=>{if(--dc<=0){dc=0;$("#drop").classList.remove("
 async function reset(){await fetch("/api/reset",{method:"POST"});run=null;sel=null;ptab="next";$("#clock").textContent="00:00";render();fitAll()}
 $("#bReset").onclick=()=>{if(confirm("Clear executions and restore PO balances?"))reset()};
 document.querySelectorAll("#stabs button").forEach(b=>b.onclick=()=>{ptab=b.dataset.p;side()});
-function fit(){const w=$("#cv").clientWidth,k=Math.min(1.25,(w-40)/1120)*zoomMul,s=$("#stage");s.style.zoom=k;s.style.margin=`10px ${Math.max(20,(w/k-1120)/2)}px 260px`;glow()}
-addEventListener("resize",fit);$("#zi").onclick=()=>{zoomMul=Math.min(1.6,zoomMul+.1);fit()};$("#zo").onclick=()=>{zoomMul=Math.max(.5,zoomMul-.1);fit()};$("#zr").onclick=()=>{zoomMul=1;fit()};
+addEventListener("resize",()=>{if(tab=="edit"&&camFollow)fitAll(true)});
 function setTab(t){tab=t;$("#cv").style.display=t=="edit"?"block":"none";$("#side").style.display=t=="edit"?"flex":"none";
   $("#pExec").style.display=t=="exec"?"block":"none";$("#pTests").style.display=t=="tests"?"block":"none";
   document.querySelectorAll(".isl-nav [data-t]").forEach(b=>b.className=b.dataset.t==t?"on":"");
-  if(t=="edit")fit();if(t=="exec")dash();if(t=="tests")tests()}
+  if(t=="edit")setTimeout(()=>fitAll(true),30);if(t=="exec")dash();if(t=="tests")tests()}
 document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 const $$=n=>"$"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 async function dash(){const[runs,st]=await Promise.all([fetch("/api/runs").then(r=>r.json()),fetch("/api/state").then(r=>r.json())]);
-  const dn=runs.filter(r=>r.decision),c=d=>dn.filter(r=>r.decision==d).length,money=dn.filter(r=>r.decision=="approved").reduce((a,r)=>a+(r.total||0),0);
-  $("#kpis").innerHTML=[["Processed",dn.length],["Approved",c("approved")],["In review",c("review")],["Rejected",c("rejected")],["Approved value",$$(money)],["Straight-through",dn.length?Math.round(100*c("approved")/dn.length)+"%":"—"]].map(([a,b],i)=>`<div class="kpi ${i==5?"g":""}"><span>${a}</span><b>${b}</b></div>`).join("");
-  $("#tbl").innerHTML=runs.length?`<table><tr><th>#</th><th>Invoice</th><th>Vendor</th><th>PO</th><th class="num">Total</th><th>Decision</th><th>Why</th></tr>${runs.map(r=>`<tr class="r" data-id="${r.id}"><td>${r.id}</td><td>${esc(r.inv_no||r.filename.replace(/^\d+_/,""))}</td><td>${esc(r.vendor||"—")}</td><td>${esc(r.po||"—")}</td><td class="num">${r.total!=null?$$(r.total):"—"}</td><td><span class="chip ${r.decision||"running"}">${(r.decision||"running").toUpperCase()}</span></td><td style="color:#8d978f">${esc(r.summary||"")}</td></tr>`).join("")}</table>`:'<div class="empty">No executions yet — open the Editor and run an invoice.</div>';
+  const dn=runs.filter(r=>r.decision),c=d=>dn.filter(r=>r.decision==d).length,money=dn.filter(r=>r.decision=="approved").reduce((a,r)=>a+(r.total||0),0),stp=dn.filter(r=>r.decision=="approved"&&!r.manual).length;
+  $("#kpis").innerHTML=[["Processed",dn.length],["Approved",c("approved")],["Needs a person",c("review")],["Rejected",c("rejected")],["Approved value",$$(money)],["Straight-through",dn.length?Math.round(100*stp/dn.length)+"%":"—"]].map(([a,b],i)=>`<div class="kpi ${i==5?"g":""}"><span>${a}</span><b>${b}</b></div>`).join("");
+  const f=window._f||"all",shown=runs.filter(r=>f=="all"||r.decision==f),band=n=>n>=50?"high":n>=25?"medium":"low";
+  $("#tbl").innerHTML=`<div class="flt">${[["all","All"],["review","Needs action"],["approved","Approved"],["rejected","Rejected"]].map(([k,l])=>`<button data-f="${k}" class="${f==k?"on":""}">${l} · ${k=="all"?runs.length:c(k)}</button>`).join("")}</div>`+
+   (shown.length?`<table><tr><th>#</th><th>Document</th><th>Vendor</th><th>PO</th><th class="num">Total</th><th class="num">Risk</th><th>Decision</th><th>Why</th></tr>${shown.map(r=>`<tr class="r" data-id="${r.id}"><td>${r.id}</td><td>${esc(r.inv_no||r.filename.replace(/^\d+_/,""))}</td><td>${esc(r.vendor||"—")}</td><td>${esc(r.po||"—")}</td><td class="num">${r.total!=null?$$(r.total):"—"}</td><td class="num"><span class="rsk ${band(r.risk)}">${r.risk??"—"}</span></td><td><span class="chip ${r.decision||"running"}">${(r.decision||"running").toUpperCase()}</span>${r.manual?'<small style="display:block;color:#7b867d;font-size:11px">by a person</small>':r.approver&&r.approver!="Auto-approve (AP)"?`<small style="display:block;color:#f5b440;font-size:11px">${esc(r.approver)}</small>`:""}</td><td class="why" title="${esc(r.summary||"")}">${esc(r.summary||"")}</td></tr>`).join("")}</table>`:'<div class="empty">'+(runs.length?"Nothing in this view.":"No executions yet — open the Editor and run an invoice.")+'</div>');
+  $("#tbl").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{window._f=b.dataset.f;dash()});
   $("#tbl").querySelectorAll("tr.r").forEach(t=>t.onclick=async()=>{ptab="result";await load(t.dataset.id);setTab("edit")});
-  $("#ledger").innerHTML=st.pos.map(p=>`<div class="po"><b style="font-weight:500">${p.po}</b> <small>${esc(p.vendor)}</small><div class="bar"><i style="width:${Math.min(100,100*p.billed/p.amount)}%"></i></div><small>${$$(p.billed)} of ${$$(p.amount)} billed · ${$$(p.amount-p.billed)} open</small></div>`).join("")}
+  $("#pays").innerHTML=st.payments.length?`<table class="mini">${st.payments.map(p=>`<tr><td>${esc(p.vendor)}<small>${esc(p.inv_no||"")}</small></td><td>${p.pay_by}</td><td class="num">${$$(p.amount)}${p.discount?`<small style="color:#79F181">save ${$$(p.discount)}</small>`:""}</td></tr>`).join("")}</table>`:'<div class="empty" style="padding:14px">Approved invoices appear here with their pay-by date.</div>';
+  $("#ledger").innerHTML=st.pos.map(p=>`<div class="po"><b style="font-weight:500">${p.po}</b> <small>${esc(p.vendor)} · ${esc(p.cost_center)}</small><div class="bar"><i style="width:${Math.min(100,100*p.billed/p.amount)}%"></i></div><small>${$$(p.billed)} of ${$$(p.amount)} billed · ${$$(p.amount-p.billed)} open</small><details><summary style="font-size:12px;margin-top:4px">${p.lines.length} line(s)</summary>${p.lines.map(l=>`<small style="display:block">${esc(l.sku)} · ordered ${l.qty} · received ${l.received_qty} · billed ${l.billed_qty}</small>`).join("")}</details></div>`).join("")}
 async function tests(){const runs=await fetch("/api/runs").then(r=>r.json());
-  $("#tests").innerHTML=`<table><tr><th>Case</th><th>Scenario</th><th>Expected</th><th>Actual</th><th>Result</th></tr>${samples.map(s=>{const m=SAMPLE[s.slice(0,2)],r=runs.find(x=>x.filename==s),ok=r&&r.decision==m[2];
-   return `<tr><td>${m[0]}</td><td style="color:#8d978f">${m[1]}</td><td><span class="chip ${m[2]}">${m[2].toUpperCase()}</span></td><td>${r?`<span class="chip ${r.decision||"running"}">${(r.decision||"running").toUpperCase()}</span>`:"—"}</td><td>${r?(ok?'<span style="color:#79F181">✓ pass</span>':'<span style="color:#ff5a52">✕ fail</span>'):"—"}</td></tr>`}).join("")}</table>`}
-$("#runTests").onclick=async()=>{$("#runTests").disabled=true;await reset();for(const s of samples){await go(s);await tests()}$("#runTests").disabled=false;ptab="next"};
+  const rs=samples.map(s=>{const m=SAMPLE[s.slice(0,2)],r=runs.find(x=>x.filename==s);return{s,m,r,ok:r&&r.decision==m[2]}}),pass=rs.filter(x=>x.ok).length,ran=rs.filter(x=>x.r).length;
+  $("#tests").innerHTML=`<div class="sumbar"><b>${pass}/${samples.length}</b> passed${ran<samples.length?` · ${ran} run so far`:""}</div><table><tr><th>Case</th><th>Scenario</th><th>Expected</th><th>Actual</th><th class="num">Risk</th><th>Result</th></tr>${rs.map(({m,r,ok})=>
+   `<tr><td>${m[0]}</td><td style="color:#8d978f">${m[1]}</td><td><span class="chip ${m[2]}">${m[2].toUpperCase()}</span></td><td>${r?`<span class="chip ${r.decision||"running"}">${(r.decision||"running").toUpperCase()}</span>`:"—"}</td><td class="num">${r&&r.risk!=null?r.risk:"—"}</td><td>${r?(ok?'<span style="color:#79F181">✓ pass</span>':'<span style="color:#ff5a52">✕ fail</span>'):"—"}</td></tr>`).join("")}</table>`}
+$("#runTests").onclick=async()=>{$("#runTests").disabled=true;await reset();for(const s of samples){await go(s,true);await tests()}$("#runTests").disabled=false;ptab="next"};
 setInterval(()=>{if(tab=="exec")dash()},2500);
 (async()=>{const st=await fetch("/api/state").then(r=>r.json());samples=st.samples;
  $("#sample").innerHTML=samples.map(s=>`<option value="${s}">${SAMPLE[s.slice(0,2)][0]} — ${s.replace(/^\d+_/,"")}</option>`).join("");build();render();setTab("edit")})();
