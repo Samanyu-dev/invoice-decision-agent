@@ -83,8 +83,14 @@ API: `GET /api/state · /api/runs · /api/runs/<id> · /api/policy · /api/overv
 - OCR is not enabled and extraction is rule-based (no LLM); the health panel says so rather than claiming otherwise. Reviewer names come from a roster in `server.py` (`REVIEWERS`), not a user directory — there is no authentication. "Retry" re-runs the whole pipeline; stages cannot be re-run individually.
 - Hosted on a free Render instance: it sleeps when idle, and data resets on restart/redeploy. All visitors share one database.
 
+## Complex layouts: rules first, LLM second
+Samples 25–29 are invoices laid out the way real vendors do it (QuickBooks-style, SAP-style with a continued table and carry-forward lines, narrative prose, a services invoice, an unknown vendor).
+- **Rules** read labelled layouts: vendor names glued to address lines are cleaned against the vendor master, totals are found under "Balance Due / Total amount payable / Amount due", dates under "Issue / Posting / Document date", lines in SKU-table, SAP and plain `description · qty · rate · amount` forms.
+- **LLM fallback** (`GEMINI_API_KEY`, Gemini Interactions API, model fallback + retries) runs only when the rules recognise too little: no total, no lines, a document title read as the vendor, or exactly one of number/date missing. It fills only what the rules left empty. Numbers it reads are not trusted on their own: the validation stage re-does the arithmetic (lines × price, subtotal, tax, total) independently.
+- `test_pipeline.py` runs rules only (deterministic) and checks the LLM path with a stubbed model answer.
+
 ## Optional LLM fallback (Gemini)
 Extraction is rule-based. If `GEMINI_API_KEY` is set (environment variable only, never committed), an invoice whose layout the rules cannot read
-(no total, or no line items and no embedded tax) is sent to Gemini (`GEMINI_MODEL`, default `gemini-flash-latest`) to fill **only the fields the rules left empty**.
+(no total, or no line items and no embedded tax) is sent to Gemini (`GEMINI_MODEL`, default `gemini-3.5-flash-lite`) to fill **only the fields the rules left empty**.
 Those fields are capped at 72% confidence and labelled "Read by Gemini (LLM fallback)". If the API is unreachable the run continues with the rule-based result.
 The invoice text of such files is sent to Google; leave the variable unset to keep everything local.

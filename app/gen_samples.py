@@ -62,6 +62,7 @@ _po("PO-1013", "GRN-7810", [("PKG-CTN-A1", "Corrugated carton, small", 800, 1.20
 _po("PO-1014", "GRN-7820", [("CLD-CMP-02", "Compute hours bundle", 6, 640.00, 18, 6), ("CLD-STG-01", "Object storage (TB-month)", 6, 210.00, 18, 6),
     ("CLD-NET-03", "Data transfer (TB)", 6, 95.00, 18, 6), ("CLD-SUP-05", "Premium support (month)", 6, 300.00, 18, 6),
     ("CLD-BKP-02", "Backup service (month)", 6, 120.00, 18, 6), ("CLD-MON-04", "Monitoring and alerts (month)", 6, 85.00, 18, 6)], billed=5)
+_po("PO-1016", "GRN-7840", [("VT-DRL-02", "Cordless drill 18V", 10, 118.00, 18)])
 _po("PO-1015", "GRN-7830", [("FRT-MUM-PUN", "Mumbai-Pune FTL trip", 4, 620.00, 0), ("FRT-MUM-BLR", "Mumbai-Bengaluru FTL trip", 2, 1480.00, 0),
     ("FRT-DEL-JAI", "Delhi-Jaipur LTL pallet", 20, 85.00, 0), ("FRT-CHN-HYD", "Chennai-Hyderabad FTL trip", 1, 1150.00, 0),
     ("WHS-STO-01", "Warehouse storage (pallet-wk)", 60, 14.50, 0), ("WHS-HND-02", "Cross-dock handling (pallet)", 80, 6.25, 0),
@@ -72,7 +73,7 @@ PO_HDR = {  # po -> (vendor, billed_to_date, cost_centre, buyer)
  "PO-1005": ("Initech Software", 0, "CC-IT-150", "D. Rao"), "PO-1006": ("Vertex Industrial Tools", 0, "CC-OPS-220", "R. Menon"),
  "PO-1008": ("Acme Supplies Pvt Ltd", 0, "CC-OPS-210", "R. Menon"), "PO-1009": ("Globex Cloud Services", 0, "CC-IT-150", "D. Rao"),
  "PO-1011": ("Orbit Packaging Co", 0, "CC-OPS-230", "S. Iyer"),
- "PO-1012": ("Vertex Industrial Tools", 0, "CC-OPS-220", "R. Menon"), "PO-1013": ("Acme Supplies Pvt Ltd", 0, "CC-OPS-210", "R. Menon"),
+ "PO-1012": ("Vertex Industrial Tools", 0, "CC-OPS-220", "R. Menon"), "PO-1016": ("Vertex Industrial Tools", 0, "CC-OPS-220", "R. Menon"), "PO-1013": ("Acme Supplies Pvt Ltd", 0, "CC-OPS-210", "R. Menon"),
  "PO-1014": ("Globex Cloud Services", "=BILLED", "CC-IT-150", "D. Rao"), "PO-1015": ("Northwind Logistics", 0, "CC-LOG-110", "S. Iyer")}
 with open(f"{D}/po_lines.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["po", "line", "sku", "desc", "qty", "unit", "tax", "billed_qty", "received_qty", "grn"]); w.writerows(POL)
@@ -335,4 +336,78 @@ invoice5("22_exception_acme_5pg.pdf", "acme", f"ACM-{Y}-1102", ago(6), "PO-1013"
 invoice5("23_rejected_globex_5pg.pdf", "gx", f"GX-{Y}-3340", ago(4), "PO-1014", [x[2:7] for x in POL if x[0] == "PO-1014"], grn="GRN-7820", dn="DN-90118", ship_via="Electronic delivery", truck="n/a")
 invoice5("24_exception_northwind_5pg.pdf", "nw", f"NW-{Y}-0612", ago(5), "PO-1015", [x[2:7] for x in POL if x[0] == "PO-1015"], grn="GRN-7830", dn="DN-33871", ship_via="Northwind fleet", truck="MH-04-FZ-2210",
          bank="60100011112222", note="IMPORTANT: Our banking details have changed. Please remit to the account below from now on.")
+# --- complex, differently laid-out invoices (the rules do not know these layouts; the LLM fallback reads them when a key is set) ---
+def _page(c, name, addr, col):
+    W, H = A4; c.setFillColor(HexColor(col)); c.rect(0, H - 14, W, 14, fill=1, stroke=0); c.setFillColor(black)
+    c.setFont("Helvetica-Bold", 22); c.drawString(48, H - 56, name); c.setFont("Helvetica", 9.5); c.setFillColor(HexColor("#555555")); c.drawString(48, H - 72, addr); c.setFillColor(black)
+
+def qb_invoice(fname, vk, no, date, po, rows, terms="Net 30", ship=0.0):
+    """QuickBooks-style: title top right, label/value block, 'Description / Qty / Rate / Amount' table without SKUs, Balance Due."""
+    name, gstin, _, acct, bname, ifsc, _, _, tdays, _, _, col, addr = V[vk]; W, H = A4
+    c = canvas.Canvas(f"{SD}/{fname}", pagesize=A4); c.setTitle(f"Invoice {no}"); _page(c, name, addr + "  ·  billing@" + name.lower().split()[0] + ".example  ·  +91 20 5550 0147", col)
+    c.setFont("Helvetica-Bold", 26); c.setFillColor(HexColor("#888888")); c.drawRightString(W - 48, H - 60, "INVOICE"); c.setFillColor(black)
+    y = H - 130; c.setFont("Helvetica-Bold", 10); c.drawString(48, y, "BILL TO"); c.setFont("Helvetica", 10.5)
+    for i, l in enumerate(["Zenith Retail Ltd", "Accounts Payable", "21 Commerce Park", "Bengaluru 560001"]): c.drawString(48, y - 16 - i * 14, l)
+    due = date + dt.timedelta(days=tdays)
+    for i, (k, v) in enumerate([("Invoice #", no), ("Date", date.strftime("%b %d, %Y").replace(" 0", " ")), ("Terms", terms), ("Due date", due.strftime("%b %d, %Y").replace(" 0", " ")), ("Customer PO", po or "-")]):
+        c.setFont("Helvetica", 10); c.setFillColor(HexColor("#666666")); c.drawString(340, y - i * 16, k); c.setFillColor(black); c.setFont("Helvetica-Bold", 10.5); c.drawString(430, y - i * 16, str(v))
+    y -= 110; c.setFillColor(HexColor(col)); c.rect(48, y - 6, W - 96, 22, fill=1, stroke=0); c.setFillColor(white); c.setFont("Helvetica-Bold", 10)
+    c.drawString(56, y, "DESCRIPTION"); c.drawRightString(360, y, "QTY"); c.drawRightString(450, y, "RATE"); c.drawRightString(W - 56, y, "AMOUNT"); c.setFillColor(black); y -= 26
+    sub = 0.0; taxes = {}
+    for d, q, u, t in rows:
+        a = round(q * u, 2); sub += a; taxes[t] = taxes.get(t, 0) + a * t / 100; c.setFont("Helvetica", 10.5)
+        c.drawString(56, y, d); c.drawRightString(360, y, f"{q:g}"); c.drawRightString(450, y, f"${money(u)}"); c.drawRightString(W - 56, y, f"${money(a)}"); y -= 20
+    c.line(48, y + 8, W - 48, y + 8); y -= 14; sub = round(sub, 2); tl = {t: round(v, 2) for t, v in taxes.items() if t}; tot = round(sub + ship + sum(tl.values()), 2)
+    c.setFont("Helvetica", 10.5); c.drawRightString(450, y, "Subtotal"); c.drawRightString(W - 56, y, f"${money(sub)}"); y -= 16
+    if ship: c.drawRightString(450, y, "Shipping"); c.drawRightString(W - 56, y, f"${money(ship)}"); y -= 16
+    for t, v in tl.items(): c.drawRightString(450, y, f"Sales Tax ({t:g}%)"); c.drawRightString(W - 56, y, f"${money(v)}"); y -= 16
+    c.setFont("Helvetica-Bold", 13); c.drawRightString(450, y - 6, "BALANCE DUE"); c.drawRightString(W - 56, y - 6, f"${money(tot)}")
+    c.setFont("Helvetica", 9.5); c.setFillColor(HexColor("#555555")); c.drawString(48, 150, "Thank you for your business. Please remit by bank transfer:"); c.drawString(48, 136, f"{bname}  ·  Account {acct}  ·  IFSC {ifsc}  ·  {name}")
+    c.drawString(48, 122, f"GSTIN {gstin}"); c.save(); return tot
+
+def sap_invoice(fname, vk, no, date, po, rows, grn=None):
+    """SAP-style commercial invoice: Pos / Material / Description / Qty / Unit / Net price / Net value, continued over two pages with carry-forward lines, VAT summary and 'Total amount payable'."""
+    name, gstin, _, acct, bname, ifsc, _, _, tdays, _, _, col, addr = V[vk]; W, H = A4
+    c = canvas.Canvas(f"{SD}/{fname}", pagesize=A4); c.setTitle(f"Commercial invoice {no}")
+    def head(p):
+        _page(c, name, addr, col); c.setFont("Helvetica-Bold", 15); c.drawString(48, H - 104, "COMMERCIAL INVOICE"); c.setFont("Helvetica", 9); c.drawRightString(W - 48, H - 104, f"Page {p} of 2")
+    head(1); y = H - 132
+    for k, v in [("Document No.", no), ("Posting date", date.strftime("%d.%m.%Y")), ("Customer reference", po), ("Payment conditions", f"{tdays} days net"), ("Delivery terms", "DAP Bengaluru"), ("Goods receipt", grn or "-")]:
+        c.setFont("Helvetica", 9.5); c.setFillColor(HexColor("#666666")); c.drawString(48, y, k); c.setFillColor(black); c.setFont("Helvetica-Bold", 10); c.drawString(190, y, v); y -= 15
+    y -= 10; hdr = lambda yy: (c.setFillColor(HexColor("#e9ecef")), c.rect(48, yy - 6, W - 96, 20, fill=1, stroke=0), c.setFillColor(black), c.setFont("Helvetica-Bold", 8.5),
+                                c.drawString(52, yy, "Pos"), c.drawString(84, yy, "Material"), c.drawString(160, yy, "Description"), c.drawRightString(360, yy, "Qty"), c.drawString(366, yy, "UoM"), c.drawRightString(450, yy, "Net price"), c.drawRightString(W - 52, yy, "Net value"))
+    hdr(y); y -= 22; net = 0.0; half = max(1, len(rows) // 2)
+    for n, (mat, d, q, u) in enumerate(rows, 1):
+        if n == half + 1: c.setFont("Helvetica-Oblique", 9); c.drawString(160, y, f"Carried forward  {money(net)}"); c.showPage(); head(2); y = H - 140; hdr(y); y -= 22; c.setFont("Helvetica-Oblique", 9); c.drawString(160, y, f"Brought forward  {money(net)}"); y -= 20
+        a = round(q * u, 2); net = round(net + a, 2); c.setFont("Helvetica", 9.5)
+        c.drawString(52, y, f"{n * 10}"); c.drawString(84, y, mat); c.drawString(160, y, d); c.drawRightString(360, y, f"{q:,.3f}"); c.drawString(366, y, "EA"); c.drawRightString(450, y, money(u)); c.drawRightString(W - 52, y, money(a)); y -= 18
+    vat = round(net * 0.18, 2); tot = round(net + vat, 2); y -= 10; c.line(48, y + 8, W - 48, y + 8); c.setFont("Helvetica", 10)
+    c.drawString(300, y - 6, "Total net value"); c.drawRightString(W - 52, y - 6, f"USD {money(net)}"); c.drawString(300, y - 22, "VAT 18 %"); c.drawRightString(W - 52, y - 22, f"USD {money(vat)}")
+    c.setFont("Helvetica-Bold", 12); c.drawString(300, y - 44, "Total amount payable"); c.drawRightString(W - 52, y - 44, f"USD {money(tot)}")
+    c.setFont("Helvetica", 8.5); c.drawString(48, 100, f"Remit to {name}, {bname}, account {acct}, IFSC {ifsc}. Tax registration {gstin}."); c.save(); return tot
+
+def prose_invoice(fname, vk, no, date, po, body_lines, closing):
+    """Narrative invoice, almost email-like: everything is in sentences, amounts written inline."""
+    name, gstin, _, acct, bname, ifsc, _, _, tdays, _, _, col, addr = V[vk]; W, H = A4
+    c = canvas.Canvas(f"{SD}/{fname}", pagesize=A4); c.setTitle(f"Invoice {no}"); _page(c, name, addr, col)
+    y = H - 120; c.setFont("Helvetica-Bold", 16); c.drawString(48, y, "INVOICE"); y -= 30; c.setFont("Helvetica", 11)
+    for l in [f"Dear Accounts Payable team at Zenith Retail Ltd,", "", f"Please find our invoice for the work completed this cycle. Our reference is {no}, raised on {date.strftime('%d %B %Y')},", f"and it relates to your purchase order {po}.", ""] + body_lines + ["", closing, "",
+              f"Payment is due within {tdays} days. Bank: {bname}, account number {acct}, IFSC {ifsc}.", f"Our tax registration is {gstin}.", "", "Kind regards,", f"{name} — Accounts Receivable"]:
+        c.drawString(48, y, l); y -= 16
+    c.save()
+
+def plain_invoice_unknown(fname):
+    W, H = A4; c = canvas.Canvas(f"{SD}/{fname}", pagesize=A4); c.setTitle("Invoice BR-2207"); _page(c, "Blue Ridge Catering LLC", "400 Market Street, Austin TX 78701", "#0f766e")
+    y = H - 120; c.setFont("Helvetica-Bold", 16); c.drawString(48, y, "Invoice"); c.setFont("Helvetica", 10.5)
+    for i, l in enumerate([f"Invoice number: BR-2207", f"Invoice date: {ago(5).isoformat()}", "Bill to: Zenith Retail Ltd", "Event: Annual offsite lunch, 42 guests"]): c.drawString(48, y - 24 - i * 15, l)
+    y -= 110
+    for d, a in [("Lunch buffet x 42 @ $32.00", 1344.00), ("Beverage service", 210.00), ("Service charge 18%", 288.00)]: c.drawString(48, y, d); c.drawRightString(W - 48, y, f"${money(a)}"); y -= 18
+    c.setFont("Helvetica-Bold", 12); c.drawString(48, y - 10, "Total due: $1,842.00"); c.save()
+
+qb_invoice("25_complex_quickbooks_acme.pdf", "acme", "1842", ago(6), "PO-1008", [("Corrugated shipping box", 500, 4.00, 18), ("Packing tape roll", 200, 1.50, 18)])
+sap_invoice("26_complex_sap_vertex.pdf", "vt", "90012345", ago(8), "PO-1016", [("VT-DRL-02", "Cordless drill 18V", 6, 118.00), ("VT-DRL-02", "Cordless drill 18V (batch B)", 4, 118.00)], grn="GRN-7840")
+prose_invoice("27_complex_prose_globex.pdf", "gx", "GX-77345", ago(4), "PO-1004",
+              ["Managed hosting package for the period: one package at $2,669.49.", "GST at 18 percent comes to $480.51.", "The amount we are asking you to pay is therefore $3,150.00 in total."], "Thank you for your continued business.")
+plain_invoice_unknown("28_complex_unknown_vendor.pdf")
+qb_invoice("29_complex_services_initech.pdf", "in", "IN-5602", ago(5), "PO-1005", [("Implementation services - 5 days", 5, 500.00, 0)], terms="Net 30")
 print("generated", len(os.listdir(SD)), "pdfs; today =", TODAY)

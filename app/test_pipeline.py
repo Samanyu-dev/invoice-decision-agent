@@ -1,6 +1,6 @@
 """Runs every sample through the real pipeline (in order, shared ledger) and checks the decision AND the reason. Run: .venv/bin/python app/test_pipeline.py"""
 import os, sys, time
-os.environ["STEP_DELAY"] = "0"
+os.environ["STEP_DELAY"] = "0"; os.environ.pop("GEMINI_API_KEY", None)   # the suite is deterministic: rules only
 sys.path.insert(0, os.path.dirname(__file__))
 import server as S
 S.DB = "/tmp/zamp-test.db"; S.init_db()
@@ -17,6 +17,9 @@ WANT = {
  # long-form 5-page invoices: one clean approval, two exceptions, one rejection
  "21_approved_vertex_5pg.pdf": ("approved", ""), "22_exception_acme_5pg.pdf": ("review", "Three-way mismatch"),
  "23_rejected_globex_5pg.pdf": ("rejected", "over-billing"), "24_exception_northwind_5pg.pdf": ("review", "Bank account on the invoice"),
+ # complex layouts the rules were not written for: QuickBooks-style and SAP-style are read by the rules; narrative prose needs the LLM (see the monkeypatched check below)
+ "25_complex_quickbooks_acme.pdf": ("approved", ""), "26_complex_sap_vertex.pdf": ("approved", ""), "27_complex_prose_globex.pdf": ("review", "Missing invoice number"),
+ "28_complex_unknown_vendor.pdf": ("rejected", "approved vendor master"), "29_complex_services_initech.pdf": ("approved", ""),
 }
 bad = 0
 for f in sorted(os.listdir(S.SAMPLES)):
@@ -30,6 +33,16 @@ for f in sorted(os.listdir(S.SAMPLES)):
     print(("ok  " if ok else "FAIL"), f"{f:34} {r.decision:9} risk={(r.fields.get('risk') or {}).get('score','-'):>3}  {r.result['summary'][:78]}")
     if not ok: print("     expected", want, "containing", repr(needle), "\n     flags:", [x["text"][:90] for x in r.flags])
 
+# LLM fallback, offline: a canned model answer must turn the unreadable prose invoice into an approval, and touch nothing the rules already read
+S.GEMINI_KEY = "test"
+S.llm_call = lambda prompt: {"vendor": "Globex Cloud Services", "invoice_no": "GX-77345", "date": "2026-12-28", "due_date": None, "po": "PO-1004", "currency": "USD", "subtotal": 2669.49, "tax": 480.51, "total": 3150.0,
+                             "tax_id": None, "bank_acct": None, "items": [{"sku": None, "desc": "Managed hosting package", "qty": 1, "unit": 2669.49, "tax_pct": 18, "amount": 2669.49}]}
+c = S.db(); c.execute("delete from runs where filename='27_complex_prose_globex.pdf'"); c.commit(); c.close()
+rid = S.start_run(f"{S.SAMPLES}/27_complex_prose_globex.pdf", "27_complex_prose_globex.pdf")
+while S.RUNS[rid].status != "done": time.sleep(0.01)
+r = S.RUNS[rid]; ok = r.decision == "approved" and "items" in r.fields["llm_filled"] and r.fields["field_report"] is not None
+print(("ok  " if ok else "FAIL"), "LLM fallback (stubbed) reads the prose invoice:", r.decision, r.fields["llm_filled"]); bad += not ok
+S.GEMINI_KEY = ""
 # every run carries its rule evaluation, timestamps and backend events
 ok_rules = True
 for rid, r in S.RUNS.items():

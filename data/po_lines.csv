@@ -40,6 +40,7 @@ PO-1014,3,CLD-NET-03,Data transfer (TB),6,95.0,18,5,6,GRN-7820
 PO-1014,4,CLD-SUP-05,Premium support (month),6,300.0,18,5,6,GRN-7820
 PO-1014,5,CLD-BKP-02,Backup service (month),6,120.0,18,5,6,GRN-7820
 PO-1014,6,CLD-MON-04,Monitoring and alerts (month),6,85.0,18,5,6,GRN-7820
+PO-1016,1,VT-DRL-02,Cordless drill 18V,10,118.0,18,0,10,GRN-7840
 PO-1015,1,FRT-MUM-PUN,Mumbai-Pune FTL trip,4,620.0,0,0,4,GRN-7830
 PO-1015,2,FRT-MUM-BLR,Mumbai-Bengaluru FTL trip,2,1480.0,0,0,2,GRN-7830
 PO-1015,3,FRT-DEL-JAI,Delhi-Jaipur LTL pallet,20,85.0,0,0,20,GRN-7830

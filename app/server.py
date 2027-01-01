@@ -155,29 +155,57 @@ def classify(text):
 
 ROW_A = re.compile(r"^\d+\s+([A-Z][A-Z0-9\-]{2,})\s+(.+?)\s+(\d+(?:\.\d+)?)\s+([A-Za-z]{2,4})\s+\$?([\d,]+\.\d{2})\s+(\d+(?:\.\d+)?)%\s+\$?([\d,]+\.\d{2})$")
 ROW_C = re.compile(r"^\[([A-Z][A-Z0-9\-]{2,})\]\s+(.+?) - (\d+(?:\.\d+)?) x \$([\d,]+\.\d{2}) = \$([\d,]+\.\d{2})$")
+ROW_SAP = re.compile(r"^\d{1,3}\s+([A-Z][A-Z0-9\-]{2,})\s+(.+?)\s+(\d[\d,]*(?:\.\d+)?)\s+([A-Za-z]{2,4})\s+\$?([\d,]+\.\d{2})\s+\$?([\d,]+\.\d{2})$")
 ROW_OLD = re.compile(r"^(.+?)\s+(\d+)\s+\$?([\d,]+\.\d{2})\s+\$?([\d,]+\.\d{2})$")
+
+
+def clean_vendor(line):
+    """PDF text extraction often glues the company name to the next line ('Acme Supplies Pvt Ltd12 Industrial Area'). Prefer an exact vendor-master name that the line starts with; otherwise cut at the first glued boundary."""
+    v = (line or "").strip()
+    try:
+        for n in sorted((x["name"] for x in vendors()), key=len, reverse=True):
+            if v.lower().startswith(n.lower()): return n
+    except Exception: pass
+    v = re.split(r"(?<=[A-Za-z\)])(?=\d{2,})|(?<=[a-z])(?=[A-Z][a-z])|\s{2,}|\s[·|]\s", v)[0]
+    return v.strip(" ,.-") or (line or "").strip()
+
+
+TITLE_RX = re.compile(r"^\s*(?:tax\s+)?(?:invoice|bill|statement|receipt|credit\s*note|proforma)\b", re.I)
+
+
+def vendor_from_text(text, first_line):
+    """When line 1 is a document title ('INVOICE'), look for a labelled supplier ('From: …') or a known vendor name near the top."""
+    head = text[:2500]
+    m = re.search(r"(?:^|\n)\s*(?:From|Supplier|Vendor|Seller|Issued by|Remit to|Payable to)\s*[:\-]\s*([^\n]+)", head, re.I)
+    if m: return clean_vendor(m[1])
+    try:
+        for n in sorted((x["name"] for x in vendors()), key=len, reverse=True):
+            if n.lower() in head.lower(): return n
+    except Exception: pass
+    return None
 
 
 def extract(text):
     cur = "EUR" if re.search(r"€|\bEUR\b", text) else "GBP" if re.search(r"£|\bGBP\b", text) else "INR" if re.search(r"₹|\bINR\b|\bRs\.", text) else "USD"
     text = re.sub(r"[€£₹]|\b(?:USD|EUR|GBP|INR)\s*(?=\d)|\bRs\.?\s*(?=\d)", "$", text)  # amounts parse the same in any currency
     lines = [l.strip() for l in text.splitlines() if l.strip()]
-    tot = re.findall(r"(?:Total\s*Due|Amount\s*Due|Total\s*Credit|Grand\s*Total|(?<!Sub)Total(?:\s*\([^)]*\))?)\s*[:\-]?\s*\$?\s*([\d,]+\.\d{2})", text, re.I)
+    tot = re.findall(r"(?:Total\s*Due|Amount\s*Due|Balance\s*Due|Total\s*Credit|Grand\s*Total|Total\s*Amount\s*(?:Payable|Due)|Amount\s*Payable|Total\s*Payable|Please\s*pay|(?<!Sub)Total(?:\s*\([^)]*\))?)\s*[:\-]?\s*\$?\s*([\d,]+\.\d{2})", text, re.I)
     items = []
     for l in lines:
         if m := ROW_A.match(l): items.append({"sku": m[1], "desc": m[2].strip(), "qty": float(m[3]), "unit": money(m[5]), "tax_pct": float(m[6]), "amount": money(m[7])})
+        elif m := ROW_SAP.match(l): items.append({"sku": m[1], "desc": m[2].strip(), "qty": float(m[3].replace(",", "")), "unit": money(m[5]), "tax_pct": None, "amount": money(m[6])})
         elif m := ROW_C.match(l): items.append({"sku": m[1], "desc": m[2].strip(), "qty": float(m[3]), "unit": money(m[4]), "tax_pct": None, "amount": money(m[5])})
         elif (m := ROW_OLD.match(l)) and not re.match(r"^(Subtotal|Total|Tax)", l, re.I):
             items.append({"sku": None, "desc": m[1].strip(), "qty": float(m[2]), "unit": money(m[3]), "tax_pct": None, "amount": money(m[4])})
-    sub = find([r"^\s*(?:Subtotal|Net)\s*[:\-]?\s*\$?\s*([\d,]+\.\d{2})"], text)
+    sub = find([r"^\s*(?:Subtotal|Sub-total|Net|Total\s*net(?:\s*value)?)\s*[:\-]?\s*\$?\s*([\d,]+\.\d{2})"], text)
     disc = find([r"^\s*Discount[^:\n]*:\s*-?\s*\$?\s*([\d,]+\.\d{2})"], text)
     ship = find([r"^\s*(?:Shipping|Handling)[^:\n]*:\s*\$?\s*([\d,]+\.\d{2})"], text)
     tax_lines = []
-    for lab, amt in re.findall(r"^\s*((?:Tax|GST|VAT|IGST|CGST|SGST)\b[^:\n]*):\s*\$?\s*([\d,]+\.\d{2})", text, re.I | re.M):
+    for lab, amt in re.findall(r"^\s*((?:(?:Sales\s+)?Tax|GST|VAT|IGST|CGST|SGST)\b[^:\n\d$]*(?:\(?\d+(?:\.\d+)?\s*%\)?)?)\s*[:\-]?\s*\$?\s*([\d,]+\.\d{2})\s*$", text, re.I | re.M):
         rm = re.search(r"(\d+(?:\.\d+)?)\s*%", lab)
         tax_lines.append((float(rm[1]) if rm else None, money(amt)))
-    raw_date = find([r"^\s*(?:Invoice\s*Date|Date\s*of\s*Issue|Issued|Dated|Date)\s*[:\-]?\s*(.+)$"], text)
-    due_raw = find([r"^\s*Due\s*Date\s*[:\-]?\s*(.+)$"], text)
+    raw_date = find([r"^\s*(?:Invoice\s*Date|Issue\s*Date|Posting\s*Date|Document\s*Date|Date\s*of\s*Issue|Issued|Dated|Date)\s*[:\-]?\s*(.+)$"], text)
+    due_raw = find([r"^\s*Due\s*Date\s*[:\-]?\s*(.+)$", r"^\s*Payment\s*due\s*[:\-]?\s*(.+)$"], text)
     nd = re.search(r"(\d{1,2})[-/.](\d{1,2})[-/.]\d{4}", raw_date or "")
     terms = find([r"^\s*Payment\s*Terms\s*[:\-]\s*(.+)$"], text) or ""
     em = re.search(r"(\d+(?:\.\d+)?)\s*/\s*(\d+)\s*net\s*(\d+)", terms, re.I)
@@ -185,9 +213,9 @@ def extract(text):
     acct = find([r"Account\s*(?:No\.?|Number)\s*[:\-]?\s*(\d[\d ]{7,22}\d)"], text)
     emb = re.search(r"incl\.?\s*(\d+(?:\.\d+)?)%", text, re.I)
     F = {"doc_type": classify("\n".join(lines)),
-         "vendor": lines[0] if lines else None,
+         "vendor": (vendor_from_text(text, lines[0]) if lines and TITLE_RX.match(lines[0]) else None) or (clean_vendor(lines[0]) if lines else None),
          "vendor_address": next((l for l in lines[1:3] if not re.search(r"invoice|tax|date|gstin|pan\b|bill|ship|credit|statement|\d{2}[A-Z]{5}", l, re.I)), None),
-         "invoice_no": find([r"(?:Invoice|Credit\s*Note|Credit\s*Memo)\s*(?:No\.?|Number|#)\s*[:\-]?\s*(.+)$", r"^Ref\s*[:\-]\s*(.+)$"], text),
+         "invoice_no": find([r"(?:Invoice|Credit\s*Note|Credit\s*Memo)\s*(?:No\.?|Number|Nr\.?|#)\s*[:\-]?\s*(.+)$", r"^\s*Document\s*(?:No\.?|Number)\s*[:\-]?\s*(.+)$", r"^Ref\s*[:\-]\s*(.+)$"], text),
          "date": parse_date(raw_date) if raw_date else None, "date_raw": raw_date,
          "date_note": "numeric date read as DD/MM/YYYY" if nd and int(nd[1]) <= 12 and int(nd[2]) <= 12 else None,
          "due_date": parse_date(due_raw) if due_raw else None,
@@ -207,31 +235,64 @@ def extract(text):
     return F
 
 
-GEMINI_KEY, GEMINI_MODEL = os.environ.get("GEMINI_API_KEY", ""), os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
-LLM_PROMPT = ("Extract fields from this invoice text. Reply with JSON only: {\"invoice_no\":str|null,\"date\":\"YYYY-MM-DD\"|null,\"po\":str|null,\"subtotal\":num|null,"
-              "\"tax\":num|null,\"total\":num|null,\"items\":[{\"sku\":str|null,\"desc\":str,\"qty\":num,\"unit\":num,\"tax_pct\":num|null,\"amount\":num}]}. "
-              "Use null for anything not printed on the invoice; never guess or calculate values.\n\nINVOICE TEXT:\n")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODELS = [m for m in (os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"), "gemini-3.5-flash", "gemini-3.6-flash") if m]
+LLM_PROMPT = ("You read vendor invoices. Extract the fields below from the invoice text and reply with JSON only, no prose:\n"
+              '{"vendor":str|null,"invoice_no":str|null,"date":"YYYY-MM-DD"|null,"due_date":"YYYY-MM-DD"|null,"po":str|null,"currency":"USD"|"EUR"|"GBP"|"INR"|null,'
+              '"subtotal":num|null,"tax":num|null,"total":num|null,"tax_id":str|null,"bank_acct":str|null,'
+              '"items":[{"sku":str|null,"desc":str,"qty":num,"unit":num,"tax_pct":num|null,"amount":num}]}\n'
+              "Rules: the vendor is the company ISSUING the invoice (not the customer it is billed to). Use null for anything not printed; never guess, infer or calculate values. "
+              "Dates must be ISO. total is the final amount payable. Include every line item across all pages, in order.\n\nINVOICE TEXT:\n")
 
 
-def needs_llm(F): return bool(GEMINI_KEY) and (F["total"] is None or (not F["items"] and not F["tax_embedded"]))  # layout the rules did not recognise
+def needs_llm(F):
+    """True when the rules did not recognise the layout: no total, no itemised lines (and no embedded tax), or a document title read as the vendor name."""
+    one_missing = (F.get("invoice_no") is None) != (F.get("date") is None)   # one of number/date missing = probably a label the rules do not know; both missing = a genuinely incomplete document
+    return bool(GEMINI_KEY) and (F["total"] is None or (not F["items"] and not F["tax_embedded"]) or bool(TITLE_RX.match(F.get("vendor") or "")) or one_missing)
+
+
+def llm_call(prompt):
+    """Gemini Interactions API with retries (503 'high demand' is common) and a model fallback list. Returns parsed JSON or raises."""
+    import urllib.request, urllib.error
+    err, deadline = None, time.time() + 45
+    for model in GEMINI_MODELS:
+        for attempt in range(3):
+            if time.time() > deadline: raise RuntimeError(err or "timeout")
+            req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", json.dumps({"model": model, "input": prompt}).encode(),
+                                         {"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+            try:
+                d = json.loads(urllib.request.urlopen(req, timeout=30).read())
+                txt = "".join(c.get("text", "") for st in d.get("steps", []) if st.get("type") == "model_output" for c in st.get("content", []) if c.get("type") == "text")
+                m = re.search(r"\{.*\}", txt, re.S)
+                if m: return json.loads(m[0])
+                err = "no JSON in reply"
+            except urllib.error.HTTPError as e:
+                err = f"HTTP {e.code}"
+                if e.code not in (429, 500, 503): break          # 404 etc: try the next model
+                time.sleep(2 + 2 * attempt)
+            except Exception as e: err = type(e).__name__; time.sleep(1)
+    raise RuntimeError(err or "unavailable")
 
 
 def llm_fill(text, F):
-    """Fallback for layouts the rules cannot read: asks Gemini for the fields and fills ONLY what the rules left empty. Returns (filled keys, note)."""
-    import urllib.request
-    body = json.dumps({"contents": [{"parts": [{"text": LLM_PROMPT + text[:12000]}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}).encode()
-    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent", body, {"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
-    try: j = json.loads(json.loads(urllib.request.urlopen(req, timeout=15).read())["candidates"][0]["content"]["parts"][0]["text"])
-    except Exception as e: return [], f"LLM fallback unavailable ({type(e).__name__}) — continuing with rule-based result"
+    """Fallback for layouts the rules cannot read: Gemini reads the text; its answer fills ONLY what the rules left empty (and the vendor, when the rules read a title as the vendor)."""
+    try: j = llm_call(LLM_PROMPT + text[:14000])
+    except Exception as e: return [], f"LLM fallback unavailable ({e}) — continuing with the rule-based result"
     filled = []
     def num(x):
-        try: return round(float(x), 2) if x is not None and not isinstance(x, bool) else None
+        try: return round(float(str(x).replace(",", "")), 2) if x is not None and not isinstance(x, bool) else None
         except (TypeError, ValueError): return None
     for k in ("subtotal", "tax", "total"):
         if F.get(k) is None and num(j.get(k)) is not None: F[k] = num(j[k]); filled.append(k)
-    if not F.get("invoice_no") and isinstance(j.get("invoice_no"), str) and j["invoice_no"].strip(): F["invoice_no"] = j["invoice_no"].strip(); filled.append("invoice_no")
-    if not F.get("po") and isinstance(j.get("po"), str) and re.fullmatch(r"PO-\d{3,}", j["po"].strip()): F["po"] = j["po"].strip(); filled.append("po")
-    if not F.get("date") and isinstance(j.get("date"), str) and (d := parse_date(j["date"])): F["date"] = d; filled.append("date")
+    sv = lambda k: j[k].strip() if isinstance(j.get(k), str) and j[k].strip() else None
+    if sv("vendor") and (not F.get("vendor") or TITLE_RX.match(F["vendor"])): F["vendor"] = sv("vendor"); filled.append("vendor")
+    if not F.get("invoice_no") and sv("invoice_no"): F["invoice_no"] = sv("invoice_no"); filled.append("invoice_no")
+    if not F.get("po") and sv("po") and re.fullmatch(r"PO-\d{3,}", sv("po")): F["po"] = sv("po"); filled.append("po")
+    for k in ("date", "due_date"):
+        if not F.get(k) and sv(k) and (d := parse_date(sv(k))): F[k] = d; filled.append(k)
+    if not F.get("tax_id") and sv("tax_id") and re.fullmatch(r"\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]", sv("tax_id")): F["tax_id"] = sv("tax_id"); filled.append("tax_id")
+    if not F.get("bank_acct") and sv("bank_acct") and (ac := digits(sv("bank_acct"))) and 8 <= len(ac) <= 24: F["bank_acct"] = ac; filled.append("bank")
+    if j.get("currency") in ("EUR", "GBP", "INR") and F.get("currency") == "USD": F["currency"] = j["currency"]; filled.append("currency")
     if not F["items"] and isinstance(j.get("items"), list):
         its = [{"sku": i.get("sku"), "desc": str(i.get("desc", ""))[:60], "qty": num(i.get("qty")), "unit": num(i.get("unit")), "tax_pct": num(i.get("tax_pct")), "amount": num(i.get("amount"))} for i in j["items"] if isinstance(i, dict)]
         if its and all(i["qty"] is not None and i["unit"] is not None and i["amount"] is not None for i in its): F["items"] = its; filled.append("items")
@@ -366,8 +427,8 @@ def field_report(F, pages, corrected=(), llm=()):
 
     def add(key, label, val, shown, conf, needle=None):
         has = val not in (None, "")
-        fix = has and key in corrected; ai = has and not fix and key in llm
-        rows.append({"key": key, "label": label, "value": shown if has else None, "conf": 100 if fix else min(conf, 72) if ai else conf if has else 0,
+        fix = has and key in corrected; ai = has and not fix and key in llm; cap = 88 if (recon and items_ok) else 72
+        rows.append({"key": key, "label": label, "value": shown if has else None, "conf": 100 if fix else min(conf, cap) if ai else conf if has else 0,
                      "src": {"page": 0, "line": "Corrected by a reviewer"} if fix else {"page": 0, "line": "Read by Gemini (LLM fallback) — verify"} if ai else locate(pages, needle or shown) if has else None})
     v = F["vendor"] or ""
     add("vendor", "Vendor name", v, v, 96 if re.search(r"\b(pvt|ltd|llc|inc|limited|corp|co)\b", v, re.I) else 88)
