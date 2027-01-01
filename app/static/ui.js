@@ -110,16 +110,37 @@ async function refreshMeta() {
   try {
     const [runs, pol, h] = await Promise.all([fetch("/api/runs").then(r => r.json()), fetch("/api/policy").then(r => r.json()), fetch("/api/health").then(r => r.json())]);
     S.runs = runs; S.pol = pol; S.health = h; const n = runs.filter(r => r.decision === "review").length;
-    $("#exBadge").innerHTML = n ? `<i>${n}</i>` : ""; $("#bellN").innerHTML = n ? `<b>${n}</b>` : "";
-    const sy = $("#sys"); sy.className = "sys" + (h.ok ? "" : " bad"); sy.innerHTML = `<i></i>${h.ok ? "Operational" : "Degraded"}`; sy.title = h.ok ? "All systems operational" : "A service is down — see Settings → System & data"; moveInd();
+    $("#exBadge").innerHTML = n ? `<i>${n}</i>` : ""; moveInd();
   } catch (e) { }
 }
 setInterval(refreshMeta, 15000);
+/* keep every data page in step with the backend: when any run appears or changes (new upload, decision, assignment, manual approval) re-render the page the user is on */
+const DATA_PAGES = ["dashboard", "history", "exceptions", "procurement", "analytics"]; let runSig = "";
+async function pollRuns() {
+  try {
+    const r = await api("/api/runs"), sg = r.map(x => [x.id, x.status, x.decision, x.assignee, x.manual].join(":")).join("|");
+    if (runSig && sg !== runSig) { S.runs = r; const a = document.activeElement; if (DATA_PAGES.includes(cur) && !(a && /TEXTAREA|SELECT|INPUT/.test(a.tagName)) && !$(".drawer")) { const y = scrollY; await route(); scrollTo(0, y); } }
+    runSig = sg;
+  } catch (e) { }
+}
+setInterval(pollRuns, 2500);
+/* profile menu */
+function profileMenu() {
+  const b = $("#avBtn"), m = $("#pmenu"), mine = (S.runs || []).filter(r => r.decision === "review" && r.assignee === "Admin (you)").length, open = (S.runs || []).filter(r => r.decision === "review").length;
+  m.innerHTML = `<div class="pm-h"><span class="av big">AD</span><div><b>Admin</b><small>AP administrator · full access</small></div></div>
+    <a role="menuitem" href="#/exceptions">${ico("warn")}<span>Exception queue</span><em>${open}</em></a>
+    <a role="menuitem" href="#/exceptions">${ico("check")}<span>Assigned to me</span><em>${mine}</em></a>
+    <a role="menuitem" href="#/settings">${ico("gear")}<span>Policy &amp; settings</span></a>
+    <a role="menuitem" href="#/settings/system">${ico("list")}<span>System &amp; data</span></a>
+    <div class="pm-f">Reviewer actions are recorded as “Admin (you)” in each invoice's audit trail.</div>`;
+  const set = v => { m.hidden = !v; b.setAttribute("aria-expanded", v); }; b.onclick = e => { e.stopPropagation(); set(m.hidden); };
+  m.onclick = e => { if (e.target.closest("a")) set(false); }; addEventListener("click", e => { if (!m.contains(e.target)) set(false); }); addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+}
 let pollT = null;
 function followRun(id) {
   clearInterval(pollT); S.liveId = id; S.live = null;
   const tick = async () => { let j; try { j = await (await fetch("/api/runs/" + id)).json(); } catch (e) { return; }
-    if (!j || j.error || S.liveId !== id) return; S.live = j; island(); S.hooks.forEach(h => h(j)); if (j.status === "done") { clearInterval(pollT); refreshMeta(); } };
+    if (!j || j.error || S.liveId !== id) return; S.live = j; island(); S.hooks.forEach(h => h(j)); if (j.status === "done") { clearInterval(pollT); refreshMeta(); pollRuns(); } };
   tick(); pollT = setInterval(tick, 350);
 }
 let dc = 0;
@@ -130,5 +151,5 @@ addEventListener("drop", e => { e.preventDefault(); dc = 0; $("#dropv").classLis
 addEventListener("keydown", e => { if (e.key === "Escape" && window.closeOverlay) window.closeOverlay(); });
 async function boot() {
   $("#island nav").innerHTML = `<span class="isl-ind"></span>` + NAV.map(([p, l, i]) => `<a href="#/${p}" data-p="${p}" title="${l}">${ico(i)}<span>${l}</span>${p === "exceptions" ? '<span id="exBadge" style="display:contents"></span>' : ""}</a>`).join("");
-  $("#bellI").innerHTML = ico("bell"); S.state = await api("/api/state"); await route();
+  S.state = await api("/api/state"); profileMenu(); await route();
 }

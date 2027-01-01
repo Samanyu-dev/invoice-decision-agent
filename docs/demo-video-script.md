@@ -1,11 +1,11 @@
-# AP Intelligence — 5-minute demo: storyboard + voiceover
+# iloveinvoice — 5-minute demo: storyboard + voiceover
 
 Every beat below uses a feature that exists in the deployed app. Invoices are in `samples/`.
 Run pacing is the default (about 35 s per invoice), so use **Fast mode** on the Process page where a beat says "fast".
 
 | Time | On screen | Voiceover (read as written, or in your own words) |
 |---|---|---|
-| 0:00–0:20 | Title card, then the Dashboard | "Accounts payable teams open hundreds of invoice PDFs a month, match each one to a purchase order by hand, and decide. This is AP Intelligence: it reads the invoice, runs 27 business rules, and explains its decision." |
+| 0:00–0:20 | Title card, then the Dashboard | "Accounts payable teams open hundreds of invoice PDFs a month, match each one to a purchase order by hand, and decide. This is iloveinvoice: it reads the invoice, runs 27 business rules, and explains its decision." |
 | 0:20–0:45 | Dashboard: hero, metrics, queue, system health | "The dashboard is live data from the backend: volumes, decisions, value approved, what is processing now, and real health checks. Note OCR says 'off': scanned files go to a person by design." |
 | 0:45–1:00 | Process Invoice, upload drop zone | "A reviewer drops a PDF here. It is validated, stored and fingerprinted." |
 | 1:00–2:10 | Upload `21_approved_vertex_5pg.pdf`; workflow runs; click a node (PO matching) | "Happy path: a five-page Vertex invoice with twelve lines. Thirteen stages run one by one. The log on the bottom is streamed from backend events. Click any stage to see its input, output and the rules it evaluated. Vendor verified, PO-1012 matched line by line, goods receipt covers every line, no duplicate, risk is low." |
