@@ -4,3 +4,6 @@ __pycache__/
 data/app.db
 data/uploads/
 .DS_Store
+
+# demo film sources and renders (large; regenerate with video/film/build.py)
+video/

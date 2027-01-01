@@ -26,3 +26,23 @@ Run pacing is the default (about 35 s per invoice), so use **Fast mode** on the 
 1. Open the site a minute early (free Render instance sleeps).
 2. Press **Reset demo data** so nothing shows as a duplicate.
 3. Upload in the order above; the approved invoice must go first.
+
+
+---
+
+## Film cue sheet (the rendered video, `video/film/renders/iloveinvoice_demo.mp4`, 4:58, silent)
+
+The film has no audio track so your voiceover is the only sound. Timestamps are exact; the table above is the wording, this is where each beat lands.
+
+| Film time | Scene | What's on screen | Say (roughly) |
+|---|---|---|---|
+| 0:00–0:20 | Cold open | 20 real invoice pages (the four 5-page samples) fly through 3D space; "Someone opens each one. Finds the PO. Checks every number. Decides." then the iloveinvoice reveal | The problem and the product in one breath |
+| 0:20–0:44 | Dashboard | Real dashboard footage; counters tick up; "Every number is a real query"; OCR honestly "off" | Live data, real health checks |
+| 0:44–0:58 | Upload | PDF dragged onto the page, preview, "Validated · stored · fingerprinted" | A reviewer drops the PDF |
+| 0:58–2:10 | Live workflow | 13 stages in slow motion; camera flies node to node; a card explains each stage with its real result; the real backend log streams in the corner; the PO-matching inspector opens | Walk the stages; click a node to see input, output, rules |
+| 2:10–2:40 | Decision report | Approved · fields with confidence + source line · reconciliation · 27 of 27 rules | The why, not just the what |
+| 2:40–3:18 | Exception 1 | 3× time-lapse of the run, nodes turn amber, flag chips, then the report | Price +6.1% and 120 billed vs 90 received |
+| 3:18–3:48 | Exception 2 | Bank account mismatch, "our banking details have changed", risk 100 | Payment-redirection fraud caught twice |
+| 3:48–4:18 | Rejection | PO node goes red, 500% over the open balance | Rejected outright, with the reason |
+| 4:18–4:40 | Exceptions page | Assign, note, approve; the queue updates itself | Humans stay in the loop; everything is audited |
+| 4:40–4:58 | Tour + outro | Policy, history, analytics, procurement, then the live URL and repo | Versioned policy, and where to try it |
