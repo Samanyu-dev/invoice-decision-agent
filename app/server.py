@@ -1110,7 +1110,7 @@ def api_health():
     t = time.time(); ok2 = False
     try: ok2 = bool(extract(txt)["vendor"])
     except Exception as e: err = str(e)
-    out.append({"key": "extract", "name": "Extraction engine", "status": "ok" if ok2 else "down", "detail": f"Rule-based" + (f" + {GEMINI_MODEL} fallback for unknown layouts" if GEMINI_KEY else " (no LLM)") + f" · parsed a test invoice in {round((time.time() - t) * 1000)} ms"})
+    out.append({"key": "extract", "name": "Extraction engine", "status": "ok" if ok2 else "down", "detail": f"Rule-based" + (f" + {GEMINI_MODELS[0]} fallback for unknown layouts" if GEMINI_KEY else " (no LLM)") + f" · parsed a test invoice in {round((time.time() - t) * 1000)} ms"})
     t = time.time()
     try: c = db(); n = c.execute("select count(*) from runs").fetchone()[0]; c.close(); out.append({"key": "db", "name": "Database", "status": "ok", "detail": f"SQLite · {n} runs · query {round((time.time() - t) * 1000, 1)} ms"})
     except Exception as e: out.append({"key": "db", "name": "Database", "status": "down", "detail": str(e)})

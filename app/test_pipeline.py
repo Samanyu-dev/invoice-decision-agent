@@ -42,6 +42,8 @@ rid = S.start_run(f"{S.SAMPLES}/27_complex_prose_globex.pdf", "27_complex_prose_
 while S.RUNS[rid].status != "done": time.sleep(0.01)
 r = S.RUNS[rid]; ok = r.decision == "approved" and "items" in r.fields["llm_filled"] and r.fields["field_report"] is not None
 print(("ok  " if ok else "FAIL"), "LLM fallback (stubbed) reads the prose invoice:", r.decision, r.fields["llm_filled"]); bad += not ok
+h = S.api_health(); ok = any("fallback" in x["detail"] for x in h["services"] if x["key"] == "extract")   # health must not crash when a key is configured
+print(("ok  " if ok else "FAIL"), "health check works with the LLM fallback configured"); bad += not ok
 S.GEMINI_KEY = ""
 # every run carries its rule evaluation, timestamps and backend events
 ok_rules = True
