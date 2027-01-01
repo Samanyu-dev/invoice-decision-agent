@@ -207,6 +207,37 @@ def extract(text):
     return F
 
 
+GEMINI_KEY, GEMINI_MODEL = os.environ.get("GEMINI_API_KEY", ""), os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+LLM_PROMPT = ("Extract fields from this invoice text. Reply with JSON only: {\"invoice_no\":str|null,\"date\":\"YYYY-MM-DD\"|null,\"po\":str|null,\"subtotal\":num|null,"
+              "\"tax\":num|null,\"total\":num|null,\"items\":[{\"sku\":str|null,\"desc\":str,\"qty\":num,\"unit\":num,\"tax_pct\":num|null,\"amount\":num}]}. "
+              "Use null for anything not printed on the invoice; never guess or calculate values.\n\nINVOICE TEXT:\n")
+
+
+def needs_llm(F): return bool(GEMINI_KEY) and (F["total"] is None or (not F["items"] and not F["tax_embedded"]))  # layout the rules did not recognise
+
+
+def llm_fill(text, F):
+    """Fallback for layouts the rules cannot read: asks Gemini for the fields and fills ONLY what the rules left empty. Returns (filled keys, note)."""
+    import urllib.request
+    body = json.dumps({"contents": [{"parts": [{"text": LLM_PROMPT + text[:12000]}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}).encode()
+    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent", body, {"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    try: j = json.loads(json.loads(urllib.request.urlopen(req, timeout=15).read())["candidates"][0]["content"]["parts"][0]["text"])
+    except Exception as e: return [], f"LLM fallback unavailable ({type(e).__name__}) — continuing with rule-based result"
+    filled = []
+    def num(x):
+        try: return round(float(x), 2) if x is not None and not isinstance(x, bool) else None
+        except (TypeError, ValueError): return None
+    for k in ("subtotal", "tax", "total"):
+        if F.get(k) is None and num(j.get(k)) is not None: F[k] = num(j[k]); filled.append(k)
+    if not F.get("invoice_no") and isinstance(j.get("invoice_no"), str) and j["invoice_no"].strip(): F["invoice_no"] = j["invoice_no"].strip(); filled.append("invoice_no")
+    if not F.get("po") and isinstance(j.get("po"), str) and re.fullmatch(r"PO-\d{3,}", j["po"].strip()): F["po"] = j["po"].strip(); filled.append("po")
+    if not F.get("date") and isinstance(j.get("date"), str) and (d := parse_date(j["date"])): F["date"] = d; filled.append("date")
+    if not F["items"] and isinstance(j.get("items"), list):
+        its = [{"sku": i.get("sku"), "desc": str(i.get("desc", ""))[:60], "qty": num(i.get("qty")), "unit": num(i.get("unit")), "tax_pct": num(i.get("tax_pct")), "amount": num(i.get("amount"))} for i in j["items"] if isinstance(i, dict)]
+        if its and all(i["qty"] is not None and i["unit"] is not None and i["amount"] is not None for i in its): F["items"] = its; filled.append("items")
+    return filled, f"Rules could not read this layout — Gemini filled: {', '.join(filled) or 'nothing'}"
+
+
 def norm_name(s): return re.sub(r"\b(pvt|ltd|llc|inc|co|limited)\b|[^a-z0-9 ]", "", (s or "").lower()).strip()
 
 
@@ -325,7 +356,7 @@ def apply_overrides(F, ov):
     return done
 
 
-def field_report(F, pages, corrected=()):
+def field_report(F, pages, corrected=(), llm=()):
     """Per-field confidence from the extraction method (labelled pattern vs positional guess) and cross-checks (do the numbers reconcile?).
     Rule-based scores, not model probabilities. Overall = mean of the core fields that were found."""
     sub, tax, tot, disc, ship, items = F["subtotal"], F["tax"], F["total"], F["discount"], F["shipping"], F["items"]
@@ -335,9 +366,9 @@ def field_report(F, pages, corrected=()):
 
     def add(key, label, val, shown, conf, needle=None):
         has = val not in (None, "")
-        fix = has and key in corrected
-        rows.append({"key": key, "label": label, "value": shown if has else None, "conf": 100 if fix else conf if has else 0,
-                     "src": {"page": 0, "line": "Corrected by a reviewer"} if fix else locate(pages, needle or shown) if has else None})
+        fix = has and key in corrected; ai = has and not fix and key in llm
+        rows.append({"key": key, "label": label, "value": shown if has else None, "conf": 100 if fix else min(conf, 72) if ai else conf if has else 0,
+                     "src": {"page": 0, "line": "Corrected by a reviewer"} if fix else {"page": 0, "line": "Read by Gemini (LLM fallback) — verify"} if ai else locate(pages, needle or shown) if has else None})
     v = F["vendor"] or ""
     add("vendor", "Vendor name", v, v, 96 if re.search(r"\b(pvt|ltd|llc|inc|limited|corp|co)\b", v, re.I) else 88)
     add("invoice_no", "Credit note number" if F["doc_type"] == "credit_note" else "Invoice number", F["invoice_no"], F["invoice_no"], 98 if F["invoice_no"] and len(F["invoice_no"]) >= 4 else 72)
@@ -424,10 +455,14 @@ def process(run, path):
     # 3 extraction + sanity of what was extracted
     run.set("extract", "running"); n0 = n_flags()
     F.update(extract(text)); credit = F["doc_type"] == "credit_note"
+    llm = []
+    if needs_llm(F):
+        run.log("Unrecognised layout — asking the LLM fallback to fill the gaps", "info", "extract"); llm, note = llm_fill(text, F); run.log(note, "ok" if llm else "warn", "extract")
+    F["llm_filled"] = llm
     corrected = apply_overrides(F, run.overrides or {})
     if corrected: run.log("Reviewer corrections applied: " + ", ".join(corrected), "info", "extract")
     credit = F["doc_type"] == "credit_note"; total = F.get("total"); F["corrected"] = corrected
-    rows, F["confidence"] = field_report(F, pages, set(corrected)); F["field_report"] = rows
+    rows, F["confidence"] = field_report(F, pages, set(corrected), set(llm)); F["field_report"] = rows
     F["extracted"] = {"vendor_name": F["vendor"], "invoice_number": F["invoice_no"], "invoice_date": F["date"], "due_date": F.get("due_date"), "po_number": F["po"],
                       "currency": F["currency"], "subtotal": F["subtotal"], "tax": F["tax"], "total": F["total"], "line_items": len(F["items"])}
     missing = []
@@ -1014,7 +1049,7 @@ def api_health():
     t = time.time(); ok2 = False
     try: ok2 = bool(extract(txt)["vendor"])
     except Exception as e: err = str(e)
-    out.append({"key": "extract", "name": "Extraction engine", "status": "ok" if ok2 else "down", "detail": f"Rule-based (no LLM) · parsed a test invoice in {round((time.time() - t) * 1000)} ms"})
+    out.append({"key": "extract", "name": "Extraction engine", "status": "ok" if ok2 else "down", "detail": f"Rule-based" + (f" + {GEMINI_MODEL} fallback for unknown layouts" if GEMINI_KEY else " (no LLM)") + f" · parsed a test invoice in {round((time.time() - t) * 1000)} ms"})
     t = time.time()
     try: c = db(); n = c.execute("select count(*) from runs").fetchone()[0]; c.close(); out.append({"key": "db", "name": "Database", "status": "ok", "detail": f"SQLite · {n} runs · query {round((time.time() - t) * 1000, 1)} ms"})
     except Exception as e: out.append({"key": "db", "name": "Database", "status": "down", "detail": str(e)})

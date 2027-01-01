@@ -47,12 +47,33 @@ POL = [
  ("PO-1009", 1, "CLD-RSV-01", "Reserved compute, annual", 1, 15254.24, 18, 0, 1, "GRN-7601"),
  ("PO-1011", 1, "PKG-CRATE-XL", "Export crate (XL)", 50, 199.00, 0, 0, 50, "GRN-7702"),
 ]
+# --- four long (5-page) invoices: one clean, two exceptions, one rejection ---
+def _po(po, grn, rows, billed=0):  # rows: (sku, desc, qty, unit, tax%[, received])
+    for i, (sku, d, q, u, t, *rc) in enumerate(rows, 1): POL.append((po, i, sku, d, q, u, t, billed, rc[0] if rc else q, grn))
+_po("PO-1012", "GRN-7801", [("VT-DRL-02", "Cordless drill 18V", 12, 118.00, 18), ("VT-BIT-14", "Drill bit set HSS (29pc)", 40, 22.50, 18),
+    ("VT-SAW-03", "Circular saw 7-1/4 in", 6, 96.00, 18), ("VT-BLD-08", "Saw blade, carbide tip", 60, 9.80, 18), ("VT-HLM-21", "Safety helmet", 50, 11.25, 18),
+    ("VT-GLV-22", "Cut-resistant gloves (pair)", 100, 3.40, 18), ("VT-GOG-23", "Safety goggles", 80, 2.95, 18), ("VT-WRN-31", "Adjustable wrench 12 in", 25, 14.60, 18),
+    ("VT-PLR-32", "Combination pliers", 40, 8.90, 18), ("VT-SDR-33", "Screwdriver set (12pc)", 30, 17.25, 18), ("VT-TAP-41", "Measuring tape 5 m", 60, 4.10, 18),
+    ("VT-BOX-50", "Tool storage box", 20, 32.00, 18)])
+_po("PO-1013", "GRN-7810", [("PKG-CTN-A1", "Corrugated carton, small", 800, 1.20, 18), ("PKG-CTN-B2", "Corrugated carton, large", 600, 2.10, 18),
+    ("PKG-TPE-05", "Packing tape roll", 300, 1.50, 18), ("PKG-BWR-11", "Bubble wrap roll 50 m", 40, 14.00, 18), ("PKG-LBL-07", "Shipping labels (roll)", 120, 6.25, 18),
+    ("PKG-STR-09", "Strapping band roll", 60, 11.40, 18), ("PKG-PLT-02", "Wooden pallet", 120, 9.50, 18, 90), ("PKG-CRN-04", "Edge protector", 400, 0.65, 18),
+    ("PKG-FLM-20", "Stretch film roll", 80, 12.80, 18), ("PKG-DSC-13", "Desiccant pack (box)", 25, 18.00, 18)])
+_po("PO-1014", "GRN-7820", [("CLD-CMP-02", "Compute hours bundle", 6, 640.00, 18, 6), ("CLD-STG-01", "Object storage (TB-month)", 6, 210.00, 18, 6),
+    ("CLD-NET-03", "Data transfer (TB)", 6, 95.00, 18, 6), ("CLD-SUP-05", "Premium support (month)", 6, 300.00, 18, 6),
+    ("CLD-BKP-02", "Backup service (month)", 6, 120.00, 18, 6), ("CLD-MON-04", "Monitoring and alerts (month)", 6, 85.00, 18, 6)], billed=5)
+_po("PO-1015", "GRN-7830", [("FRT-MUM-PUN", "Mumbai-Pune FTL trip", 4, 620.00, 0), ("FRT-MUM-BLR", "Mumbai-Bengaluru FTL trip", 2, 1480.00, 0),
+    ("FRT-DEL-JAI", "Delhi-Jaipur LTL pallet", 20, 85.00, 0), ("FRT-CHN-HYD", "Chennai-Hyderabad FTL trip", 1, 1150.00, 0),
+    ("WHS-STO-01", "Warehouse storage (pallet-wk)", 60, 14.50, 0), ("WHS-HND-02", "Cross-dock handling (pallet)", 80, 6.25, 0),
+    ("FRT-FUE-09", "Fuel surcharge (per trip)", 8, 18.00, 0), ("INS-CGO-01", "Cargo insurance (shipment)", 8, 12.00, 0)])
 PO_HDR = {  # po -> (vendor, billed_to_date, cost_centre, buyer)
  "PO-1001": ("Acme Supplies Pvt Ltd", 0, "CC-OPS-210", "R. Menon"), "PO-1002": ("Northwind Logistics", 8000.00, "CC-LOG-110", "S. Iyer"),
  "PO-1003": ("Brightline Media", 6000.00, "CC-MKT-300", "A. Kapoor"), "PO-1004": ("Globex Cloud Services", 0, "CC-IT-150", "D. Rao"),
  "PO-1005": ("Initech Software", 0, "CC-IT-150", "D. Rao"), "PO-1006": ("Vertex Industrial Tools", 0, "CC-OPS-220", "R. Menon"),
  "PO-1008": ("Acme Supplies Pvt Ltd", 0, "CC-OPS-210", "R. Menon"), "PO-1009": ("Globex Cloud Services", 0, "CC-IT-150", "D. Rao"),
- "PO-1011": ("Orbit Packaging Co", 0, "CC-OPS-230", "S. Iyer")}
+ "PO-1011": ("Orbit Packaging Co", 0, "CC-OPS-230", "S. Iyer"),
+ "PO-1012": ("Vertex Industrial Tools", 0, "CC-OPS-220", "R. Menon"), "PO-1013": ("Acme Supplies Pvt Ltd", 0, "CC-OPS-210", "R. Menon"),
+ "PO-1014": ("Globex Cloud Services", "=BILLED", "CC-IT-150", "D. Rao"), "PO-1015": ("Northwind Logistics", 0, "CC-LOG-110", "S. Iyer")}
 with open(f"{D}/po_lines.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["po", "line", "sku", "desc", "qty", "unit", "tax", "billed_qty", "received_qty", "grn"]); w.writerows(POL)
 with open(f"{D}/pos.csv", "w", newline="") as f:
@@ -60,6 +81,7 @@ with open(f"{D}/pos.csv", "w", newline="") as f:
     for po, (vn, billed, cc, by) in PO_HDR.items():
         ls = [(round(q * u, 2), t) for p, _, _, _, q, u, t, _, _, _ in POL if p == po]  # tax per rate group, exactly as the invoices compute it
         amt = round(sum(a for a, _ in ls) + sum(round(sum(a for a, t2 in ls if t2 == t) * t / 100, 2) for t in {t for _, t in ls}), 2)
+        if billed == "=BILLED": billed = round(amt * 5 / 6, 2)
         w.writerow([po, vn, f"{amt:.2f}", f"{billed:.2f}", "USD", cc, by])
 BL_DATE = ago(41).isoformat()
 with open(f"{D}/history.csv", "w", newline="") as f:  # prior invoices already in AP (duplicate detection)
@@ -183,6 +205,79 @@ def invoice(fname, vk, layout, no, date, po, items, *, doc="TAX INVOICE", terms=
     c.save(); return total
 
 
+def invoice5(fname, vk, no, date, po, items, *, grn, dn, bank=None, note=None, terms=None, ship_via="Blue Dart Freight", truck="MH-12-QX-4471"):
+    """Long-form invoice: p1 header + overview, p2-3 line-item schedule, p4 charges + payment, p5 terms + delivery acknowledgement."""
+    name, gstin, _, acct, bname, ifsc, _, _, tdays, _, _, col, addr = V[vk]
+    acct = bank or acct
+    rows = [(s, d, q, u, t, round(q * u, 2)) for s, d, q, u, t in items]
+    sub = round(sum(r[5] for r in rows), 2)
+    taxes = {t: round(sum(r[5] for r in rows if r[4] == t) * t / 100, 2) for t in {r[4] for r in rows} if t}
+    total = round(sub + sum(taxes.values()), 2); due = date + dt.timedelta(days=tdays)
+    c = canvas.Canvas(f"{SD}/{fname}", pagesize=A4); c.setTitle(f"Tax Invoice {no}"); c.setAuthor(name); W, H = A4
+    def band(sub_title):
+        c.setFillColor(HexColor(col)); c.rect(0, H - 100, W, 100, fill=1, stroke=0); c.setFillColor(white)
+        c.setFont("Helvetica-Bold", 20); c.drawString(40, H - 38, name); c.setFont("Helvetica", 9); c.drawString(40, H - 64, addr)
+        c.drawString(40, H - 80, f"GSTIN: {gstin}  |  PAN: {gstin[2:12]}"); c.setFont("Helvetica-Bold", 10); c.drawRightString(W - 40, H - 38, sub_title); c.setFillColor(black)
+    def txt(x, y, s_, size=10, font="Helvetica", colr=black): c.setFont(font, size); c.setFillColor(colr); c.drawString(x, y, s_); c.setFillColor(black)
+    def foot(p):
+        c.setStrokeColor(HexColor("#cccccc")); c.line(40, 44, W - 40, 44); c.setFont("Helvetica", 8); c.setFillColor(HexColor("#666666"))
+        c.drawString(40, 31, f"{name}  ·  computer-generated document  ·  page {p} of 5"); c.setFillColor(black); c.showPage()
+    def head_row(y):
+        c.setFillColor(HexColor("#eef2ef")); c.rect(36, y - 6, W - 72, 20, fill=1, stroke=0)
+        txt(40, y, f"{'#':<3}{'SKU':<14}{'Description':<31}{'Qty':>5} {'UoM':<4}{'Unit price':>12}{'Tax':>6}{'Amount':>14}", 8, "Courier-Bold"); return y - 20
+    # page 1
+    band("TAX INVOICE"); y = H - 126
+    txt(40, y, "TAX INVOICE", 16, "Helvetica-Bold", HexColor(col)); y -= 24
+    txt(40, y, f"Invoice No: {no}", 10.5, "Helvetica-Bold"); y -= 15
+    for s_ in [f"Invoice Date: {date.isoformat()}", f"Due Date: {due.isoformat()}", f"Payment Terms: {terms or f'Net {tdays}'}", f"PO Number: {po}",
+               f"Delivery Note: {dn}", f"Goods Receipt Ref: {grn}", "Currency: USD"]: txt(40, y, s_); y -= 15
+    y -= 8; txt(40, y, "Bill To: Zenith Retail Ltd, 21 Commerce Park, Bengaluru 560001", 9.5); y -= 13
+    txt(40, y, "Ship To: Zenith Retail Ltd - Central Warehouse, Hosur Road, Bengaluru", 9.5); y -= 30
+    txt(40, y, "Summary of supply", 12, "Helvetica-Bold", HexColor(col)); y -= 18
+    for s_ in [f"This document bills {len(rows)} line items supplied against purchase order {po}.",
+               f"Goods were dispatched with {ship_via} under delivery note {dn} and receipted under {grn}.",
+               "The line-item schedule runs over pages 2 and 3. Charges and payment details are on page 4;",
+               "terms, conditions and the delivery acknowledgement are on page 5.", "",
+               f"Cost centre reference: as per purchase order {po}", "Tax treatment: as itemised against each line in the schedule"]:
+        txt(40, y, s_, 9.5); y -= 14
+    foot(1)
+    # pages 2-3: schedule
+    half = (len(rows) + 1) // 2; n = 0
+    for pg, chunk in ((2, rows[:half]), (3, rows[half:])):
+        band("LINE-ITEM SCHEDULE"); y = H - 126
+        txt(40, y, f"Line-item schedule ({pg - 1} of 2)", 14, "Helvetica-Bold", HexColor(col)); y -= 26; y = head_row(y)
+        for s_, d, q, u, t, a in chunk:
+            n += 1
+            if n % 2 == 0: c.setFillColor(HexColor("#f7f9f7")); c.rect(36, y - 6, W - 72, 17, fill=1, stroke=0)
+            txt(40, y, f"{n:<3}{s_:<14}{d[:30]:<31}{f'{q:g}':>5} {'EA':<4}{'$' + money(u):>12}{str(t) + '%':>6}{'$' + money(a):>14}", 8, "Courier"); y -= 17
+        c.setStrokeColor(HexColor("#bbbbbb")); c.line(36, y + 8, W - 36, y + 8); y -= 14
+        txt(40, y, "Continued on the next page." if pg == 2 else "End of schedule. Charges are summarised on page 4.", 9, "Helvetica-Oblique", HexColor("#666666"))
+        foot(pg)
+    # page 4: charges + payment
+    band("CHARGES AND PAYMENT"); y = H - 126
+    txt(40, y, "Summary of charges", 14, "Helvetica-Bold", HexColor(col)); y -= 24
+    txt(40, y, f"Subtotal: ${money(sub)}"); y -= 15
+    for t, v in taxes.items(): txt(40, y, f"Tax ({t:g}%): ${money(v)}"); y -= 15
+    y -= 4; txt(40, y, f"Total Due: ${money(total)}", 13, "Helvetica-Bold", HexColor(col)); y -= 32
+    txt(40, y, "Bank Details (for remittance)", 10, "Helvetica-Bold"); y -= 16
+    for s_ in [f"Beneficiary: {name}", f"Bank: {bname}", f"Account No: {acct}", f"IFSC: {ifsc}"]: txt(40, y, s_); y -= 14
+    y -= 8
+    if note: txt(40, y, note, 10, "Helvetica-Bold", HexColor("#9a1c1c")); y -= 24
+    txt(40, y, "Remittance advice", 12, "Helvetica-Bold"); y -= 18
+    c.setStrokeColor(HexColor("#999999")); c.setDash(3, 3); c.rect(36, y - 92, W - 72, 100, fill=0); c.setDash()
+    txt(48, y - 8, f"Please quote: {no}"); txt(48, y - 24, f"Remitter: Zenith Retail Ltd  ->  Payee: {name}"); txt(48, y - 40, f"Payment due: {due.isoformat()}")
+    txt(48, y - 58, f"Amount Due: ${money(total)}", 11, "Helvetica-Bold"); foot(4)
+    # page 5: terms + delivery acknowledgement
+    band("TERMS AND DELIVERY"); y = H - 126
+    txt(40, y, "Terms and conditions", 14, "Helvetica-Bold", HexColor(col)); y -= 22
+    for i, t_ in enumerate(TERMS, 1): txt(40, y, f"{i}. {t_}", 9); y -= 15
+    y -= 14; txt(40, y, "Delivery acknowledgement", 12, "Helvetica-Bold"); y -= 18
+    for s_ in [f"Carrier: {ship_via}    Vehicle: {truck}", f"Delivery note: {dn}    Goods receipt: {grn}", f"Packages: {len(rows)} consignments, counted and checked at the dock",
+               "", "Received in good condition by: ______________________    Signature: ______________", "Authorised signatory for the supplier: ______________________"]:
+        txt(40, y, s_, 9); y -= 16
+    foot(5); c.save(); return total
+
+
 def statement(fname, vk):
     name, gstin, _, acct, bname, ifsc, _, _, _, _, _, col, addr = V[vk]
     c = canvas.Canvas(f"{SD}/{fname}", pagesize=A4); W, H = A4
@@ -233,4 +328,11 @@ invoice("17_credit_note_northwind.pdf", "nw", "A", f"CN-{Y}-0071", ago(2), "PO-1
 statement("18_statement_acme.pdf", "acme")
 invoice("19_just_under_limit_orbit.pdf", "or", "A", "OR-4471", last_sunday(), "PO-1011", [("PKG-CRATE-XL", "Export crate (XL)", 50, 199.00, 0)], grn="GRN-7702")
 invoice("20_line_math_vertex.pdf", "vt", "A", f"VT-{Y}-131", ago(5), "PO-1006", [("VT-DRL-01", "Industrial drill set", 10, 450.00, 18, 4950.00)])
+# --- long-form (5-page) invoices: 1 clean approval, 2 exceptions that need a person, 1 rejection ---
+invoice5("21_approved_vertex_5pg.pdf", "vt", f"VT-{Y}-201", ago(7), "PO-1012", [(a, b, c_, d, e) for a, b, c_, d, e in [x[2:7] for x in POL if x[0] == "PO-1012"]], grn="GRN-7801", dn="DN-52107")
+invoice5("22_exception_acme_5pg.pdf", "acme", f"ACM-{Y}-1102", ago(6), "PO-1013",
+         [(a, b, (120 if a == "PKG-PLT-02" else c_), (14.85 if a == "PKG-BWR-11" else d), e) for a, b, c_, d, e in [x[2:7] for x in POL if x[0] == "PO-1013"]], grn="GRN-7810", dn="DN-46330", ship_via="Gati Express", truck="MH-14-KL-9082")
+invoice5("23_rejected_globex_5pg.pdf", "gx", f"GX-{Y}-3340", ago(4), "PO-1014", [x[2:7] for x in POL if x[0] == "PO-1014"], grn="GRN-7820", dn="DN-90118", ship_via="Electronic delivery", truck="n/a")
+invoice5("24_exception_northwind_5pg.pdf", "nw", f"NW-{Y}-0612", ago(5), "PO-1015", [x[2:7] for x in POL if x[0] == "PO-1015"], grn="GRN-7830", dn="DN-33871", ship_via="Northwind fleet", truck="MH-04-FZ-2210",
+         bank="60100011112222", note="IMPORTANT: Our banking details have changed. Please remit to the account below from now on.")
 print("generated", len(os.listdir(SD)), "pdfs; today =", TODAY)

@@ -12,3 +12,39 @@ PO-1008,1,PKG-BOX-10,Corrugated shipping box,500,4.0,18,0,500,GRN-7520
 PO-1008,2,PKG-TAPE-05,Packing tape roll,200,1.5,18,0,200,GRN-7520
 PO-1009,1,CLD-RSV-01,"Reserved compute, annual",1,15254.24,18,0,1,GRN-7601
 PO-1011,1,PKG-CRATE-XL,Export crate (XL),50,199.0,0,0,50,GRN-7702
+PO-1012,1,VT-DRL-02,Cordless drill 18V,12,118.0,18,0,12,GRN-7801
+PO-1012,2,VT-BIT-14,Drill bit set HSS (29pc),40,22.5,18,0,40,GRN-7801
+PO-1012,3,VT-SAW-03,Circular saw 7-1/4 in,6,96.0,18,0,6,GRN-7801
+PO-1012,4,VT-BLD-08,"Saw blade, carbide tip",60,9.8,18,0,60,GRN-7801
+PO-1012,5,VT-HLM-21,Safety helmet,50,11.25,18,0,50,GRN-7801
+PO-1012,6,VT-GLV-22,Cut-resistant gloves (pair),100,3.4,18,0,100,GRN-7801
+PO-1012,7,VT-GOG-23,Safety goggles,80,2.95,18,0,80,GRN-7801
+PO-1012,8,VT-WRN-31,Adjustable wrench 12 in,25,14.6,18,0,25,GRN-7801
+PO-1012,9,VT-PLR-32,Combination pliers,40,8.9,18,0,40,GRN-7801
+PO-1012,10,VT-SDR-33,Screwdriver set (12pc),30,17.25,18,0,30,GRN-7801
+PO-1012,11,VT-TAP-41,Measuring tape 5 m,60,4.1,18,0,60,GRN-7801
+PO-1012,12,VT-BOX-50,Tool storage box,20,32.0,18,0,20,GRN-7801
+PO-1013,1,PKG-CTN-A1,"Corrugated carton, small",800,1.2,18,0,800,GRN-7810
+PO-1013,2,PKG-CTN-B2,"Corrugated carton, large",600,2.1,18,0,600,GRN-7810
+PO-1013,3,PKG-TPE-05,Packing tape roll,300,1.5,18,0,300,GRN-7810
+PO-1013,4,PKG-BWR-11,Bubble wrap roll 50 m,40,14.0,18,0,40,GRN-7810
+PO-1013,5,PKG-LBL-07,Shipping labels (roll),120,6.25,18,0,120,GRN-7810
+PO-1013,6,PKG-STR-09,Strapping band roll,60,11.4,18,0,60,GRN-7810
+PO-1013,7,PKG-PLT-02,Wooden pallet,120,9.5,18,0,90,GRN-7810
+PO-1013,8,PKG-CRN-04,Edge protector,400,0.65,18,0,400,GRN-7810
+PO-1013,9,PKG-FLM-20,Stretch film roll,80,12.8,18,0,80,GRN-7810
+PO-1013,10,PKG-DSC-13,Desiccant pack (box),25,18.0,18,0,25,GRN-7810
+PO-1014,1,CLD-CMP-02,Compute hours bundle,6,640.0,18,5,6,GRN-7820
+PO-1014,2,CLD-STG-01,Object storage (TB-month),6,210.0,18,5,6,GRN-7820
+PO-1014,3,CLD-NET-03,Data transfer (TB),6,95.0,18,5,6,GRN-7820
+PO-1014,4,CLD-SUP-05,Premium support (month),6,300.0,18,5,6,GRN-7820
+PO-1014,5,CLD-BKP-02,Backup service (month),6,120.0,18,5,6,GRN-7820
+PO-1014,6,CLD-MON-04,Monitoring and alerts (month),6,85.0,18,5,6,GRN-7820
+PO-1015,1,FRT-MUM-PUN,Mumbai-Pune FTL trip,4,620.0,0,0,4,GRN-7830
+PO-1015,2,FRT-MUM-BLR,Mumbai-Bengaluru FTL trip,2,1480.0,0,0,2,GRN-7830
+PO-1015,3,FRT-DEL-JAI,Delhi-Jaipur LTL pallet,20,85.0,0,0,20,GRN-7830
+PO-1015,4,FRT-CHN-HYD,Chennai-Hyderabad FTL trip,1,1150.0,0,0,1,GRN-7830
+PO-1015,5,WHS-STO-01,Warehouse storage (pallet-wk),60,14.5,0,0,60,GRN-7830
+PO-1015,6,WHS-HND-02,Cross-dock handling (pallet),80,6.25,0,0,80,GRN-7830
+PO-1015,7,FRT-FUE-09,Fuel surcharge (per trip),8,18.0,0,0,8,GRN-7830
+PO-1015,8,INS-CGO-01,Cargo insurance (shipment),8,12.0,0,0,8,GRN-7830

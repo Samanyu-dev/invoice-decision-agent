@@ -14,6 +14,9 @@ WANT = {
  "13_three_way_vertex.pdf": ("review", "Three-way mismatch"), "14_bank_change_acme.pdf": ("review", "Bank account on the invoice"), "15_price_variance_acme.pdf": ("review", "above the PO price"),
  "16_high_value_globex.pdf": ("review", "Needs Finance Manager approval"), "17_credit_note_northwind.pdf": ("approved", ""), "18_statement_acme.pdf": ("rejected", "statement of account"),
  "19_just_under_limit_orbit.pdf": ("review", "High fraud-risk"), "20_line_math_vertex.pdf": ("review", "but the invoice charges"),
+ # long-form 5-page invoices: one clean approval, two exceptions, one rejection
+ "21_approved_vertex_5pg.pdf": ("approved", ""), "22_exception_acme_5pg.pdf": ("review", "Three-way mismatch"),
+ "23_rejected_globex_5pg.pdf": ("rejected", "over-billing"), "24_exception_northwind_5pg.pdf": ("review", "Bank account on the invoice"),
 }
 bad = 0
 for f in sorted(os.listdir(S.SAMPLES)):
