@@ -8,21 +8,32 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python app/test_pipeline.py    # asserts decision AND reason for all 20 samples + human approval + file-fingerprint dedupe
 ```
 
-**UI:** *Editor* (node canvas that follows the run, click any node to see what it does / did, Result panel with findings, risk signals, line-vs-PO table, GL coding, journal entry, audit trail, approve / reject), *Executions* (KPIs, filterable run history with replay, payment schedule, PO ledger with line-level received/billed quantities), *Tests* (runs all 20 samples and checks each against its expected outcome).
-Drop any PDF onto the page to run it. **Reset demo data** restores the ledger.
+## The product — AP Intelligence (7 pages behind a floating "dynamic island" nav)
+| Page | What it is |
+|---|---|
+| **Dashboard** | Landing page. Hero + processing success rate, mixed-treatment metrics (total, auto-approved, awaiting review, rejected, value approved, avg processing time), volume / decision-mix / value / exceptions charts over 14 days, recent activity, the **processing queue** (in progress / pending / failed) and **system health** (PDF reader, OCR, extraction engine, database, workers — each checked live) |
+| **Process Invoice** | Upload (drag-drop or browse, validation, real upload progress, PDF preview, remove) → **live workflow**: 13 compact nodes in a serpentine canvas with animated connectors, overall progress, elapsed time, issue count. **Click any node** for a floating inspector (what it does, status, input, output, rules evaluated, execution time, warnings, errors). Below: an editor-style execution log streamed from backend events with pause-scroll. On completion it transitions to the report |
+| **AP Intelligence report** | Verdict (decision, total, vendor, invoice no., matched PO, duration, risk) · split view with the PDF (zoom, pages, download) beside extracted fields grouped as vendor / invoice / financial / line items with per-field confidence and source page+line · review notes · invoice-vs-PO reconciliation with tolerances and GRN comparison · **why this decision** (the real rules) · manual-review panel · actions (audit trail, download decision report, original PDF, back to dashboard) · execution timeline, log, audit trail, journal |
+| **History** | Search, decision filter, date range, column sorting, pagination, CSV export, open details / execution |
+| **Exceptions** | Queue by type (missing information, vendor mismatch, PO not found, financial discrepancy, duplicate, low confidence, GRN mismatch, multiple PO matches, processing failure, approval/risk hold). Each answers *what happened · why · evidence · what to resolve · what you can do*, with approve / reject, **correct extracted data** (re-runs the workflow), notes, assign reviewer, retry, audit history — all persisted |
+| **Procurement** | Vendors, purchase orders (value, invoiced, remaining, line items, approved invoices) and goods receipts, from the real database |
+| **Analytics** | Approval / rejection / review / straight-through rates, processing-time trend, vendor distribution, exception types, financial discrepancies, duplicate-detection stats, failures |
+| **Settings** | Versioned approval policy · regression tests (20 samples) · system health + demo reset |
 
-## Pipeline — 13 stages
+Drop a PDF anywhere on the page to start. *Demo pacing* (default 1.6 s per stage) keeps the live view followable; switch it off for full speed.
+
+## Pipeline — 13 stages in 8 phases (stage numbers are historical; execution order is intake → text → extract → validate → vendor → PO → reconciliation → GRN → duplicates → risk → routing → decision → posting)
 | # | Stage | What it does |
 |---|---|---|
-| 1 | Intake | opens the PDF, size / pages / SHA-256 fingerprint; encrypted, corrupt, empty, >10 MB rejected |
-| 2 | Read & classify | text per page; classifies **invoice / credit note / statement / unknown** from the title block; scans → human (no OCR) |
-| 3 | Field extraction | header, due date, terms (incl. `2/10 Net 30`), PO / GRN / delivery-note refs, line items (SKU, qty, unit, tax %), discount, shipping, tax by rate, total, currency, tax ID, bank details; confidence score |
+| 1 | Document received | opens the PDF, size / pages / SHA-256 fingerprint; encrypted, corrupt, empty, >10 MB rejected |
+| 2 | PDF processing | native text per page (OCR is the fallback, not enabled); classifies **invoice / credit note / statement / unknown** from the title block; scans → human (no OCR) |
+| 3 | Information extraction | header, due date, terms (incl. `2/10 Net 30`), PO / GRN / delivery-note refs, line items (SKU, qty, unit, tax %), discount, shipping, tax by rate, total, currency, tax ID, bank details; per-field confidence + source location |
 | 4 | Vendor & bank check | fuzzy vendor match, status, tax ID, **bank account / IFSC / payee vs master**, "our bank details changed" language, vendor age & risk tier |
 | 5 | PO match | explicit or inferred PO, open balance, tolerance bands; credit notes checked against amount billed |
 | 6 | Line match | each invoice line ↔ PO line (SKU, then description): unlisted lines, **unit price > PO price +2%**, qty beyond what is open |
 | 7 | Goods receipt | **three-way match**: billed qty ≤ received − already billed, per line |
 | 8 | Duplicate check | file SHA-256, normalised invoice number, same vendor + amount + date |
-| 9 | Math & tax | qty × price per line, lines = subtotal, tax recomputed from line rates, subtotal − discount + shipping + tax = total, tax rate vs vendor registration, due date vs contract terms |
+| 9 | Validation | *(runs 4th)* qty × price per line, lines = subtotal, tax recomputed from line rates, subtotal − discount + shipping + tax = total |
 | 10 | Risk scoring | 0–100 from weighted signals; ≥50 holds payment, 25–49 escalates approval one level |
 | 11 | Approval routing | authority matrix (≤$10k auto · ≤$50k Finance Manager · above CFO), GL coding + cost centre per line, payment date and early-pay discount capture |
 | 12 | Decision | any reject → reject; any review → a person; else approve. Drafts the vendor email for missing info |
@@ -30,8 +41,12 @@ Drop any PDF onto the page to run it. **Reset demo data** restores the ledger.
 
 Review items can be **approved or rejected by a person** (Result tab) — approval posts the same journal entry; everything is written to the audit trail. Approving a high-risk invoice asks for confirmation.
 
-## Rules (knobs at the top of `app/server.py`)
-`AUTO_TOL` 1% · `REVIEW_TOL` 5% · `PRICE_TOL` 2% · `MATH_TOL` $0.02 · `STALE_DAYS` 180 · `NEW_VENDOR_DAYS` 90 · `RISK_HOLD` 50 / `RISK_MED` 25 · `AUTH` approval matrix · `GL` account map.
+## Rules and policy
+27 rules are evaluated for every invoice (`RULES` in `app/server.py`); each records **result, evidence and threshold**, or *n/a* when it cannot apply (e.g. no bank details printed). The decision is derived from them: any reject → reject; any review → a person; else approve.
+The numbers an administrator may change live in the **versioned policy** (`DEFAULT_POLICY`, editable on the Policy page, stored in the `policies` table): auto / review / unit-price tolerances, minimum extraction confidence, duplicate strictness (strict · normal · relaxed), eligible vendor tiers, GRN required, auto-approval and Finance Manager limits, stale / new-vendor windows, risk thresholds. Arithmetic rounding slack (`MATH_TOL`, `TAX_TOL`), the GL map and the approver roles are code constants.
+Re-running an exception under another version is a new run (excluded from duplicate detection against its source), so history shows both.
+
+API: `GET /api/state · /api/runs · /api/runs/<id> · /api/policy · /api/overview (=analytics) · /api/health · /api/report/<id>` (downloadable decision report), `POST /api/run?sample=…|raw PDF · /api/decide · /api/assign · /api/note · /api/correct · /api/policy · /api/retry?id=&policy= · /api/reset`.
 
 ## The 20 samples (all 2–3 page PDFs; dates are relative to today so they never go stale)
 | # | Scenario | Outcome |
@@ -61,5 +76,9 @@ Review items can be **approved or rejected by a person** (Result tab) — approv
 - Extraction is deterministic (regex over the PDF text layer), tuned for the three layouts in the samples (itemised table, narrative rows with `[SKU]`, bundled with embedded tax). Unseen layouts degrade to "missing field → review", never to a wrong approval; wilder ones need an LLM step in `extract()`.
 - No OCR — scanned PDFs go to a person by design.
 - Single currency (USD); no external tax-ID registry; no authentication — the "AP reviewer" is whoever is using the UI. Vendor master, POs, goods receipts and the "ERP" (journal, payments) are SQLite tables seeded from `data/*.csv` — the ledger posting is internal, not a connector to a real ERP.
-- Runs are paced (`STEP_DELAY`, default 0.6 s/stage) so the live view is watchable; the Tests tab runs fast.
+- Runs are paced (`STEP_DELAY`, default 1.6 s per stage plus ~0.14 s per log line) so the live view is watchable; stage durations on screen are wall-clock *including* that pacing. Fast mode / the Tests page run at full speed.
+- Extraction confidence is rule-based (labelled field vs positional guess, cross-checks such as subtotal + tax = total) — it is not a model probability.
+- Re-running an *approved* invoice is not offered: the ledger has already moved on, so a replay would not be a faithful reproduction. The stored policy snapshot, rules and evidence are the record.
+- The PDF viewer uses the browser's built-in PDF support. Highlighting extracted values *on* the PDF isn't possible (the extractor records page + line, not coordinates), so each field shows its source line instead.
+- OCR is not enabled and extraction is rule-based (no LLM); the health panel says so rather than claiming otherwise. Reviewer names come from a roster in `server.py` (`REVIEWERS`), not a user directory — there is no authentication. "Retry" re-runs the whole pipeline; stages cannot be re-run individually.
 - Hosted on a free Render instance: it sleeps when idle, and data resets on restart/redeploy. All visitors share one database.
